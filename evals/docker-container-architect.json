@@ -1,0 +1,50 @@
+[
+  {
+    "skills": [
+      "docker-container-architect"
+    ],
+    "query": "I'm looking for a lightweight PostgreSQL container that supports pgvector and runs on both amd64 and arm64. What container image should I use?",
+    "files": [],
+    "expected_behavior": [
+      "Checks Docker Official Images (postgres) first and notes that the official postgres image does not bundle pgvector out of the box",
+      "Widens the search to trusted upstream/verified registries (e.g., pgvector/pgvector on Docker Hub or ghcr.io/cloudnative-pg/postgresql) and compares options in a table",
+      "Verifies or marks [verify] multi-arch (amd64/arm64) support, pins to an explicit version tag instead of :latest, and notes either using the upstream pgvector image or a tiny custom Dockerfile FROM postgres:<pinned>-alpine"
+    ]
+  },
+  {
+    "skills": [
+      "docker-container-architect"
+    ],
+    "query": "I have a Python FastAPI service using uv and I want it to automatically build a multi-arch container and push it to GHCR whenever I push to main.",
+    "files": [],
+    "expected_behavior": [
+      "Provides a multi-stage Dockerfile with BuildKit cache mounts, a dedicated non-root numeric UID/GID, and a .dockerignore file",
+      "Provides a GitHub Actions workflow using docker/build-push-action for linux/amd64,linux/arm64 with immutable git SHA tags (no :latest in prod), Trivy vulnerability scanning, SBOM/provenance attestations, and GHCR push using GITHUB_TOKEN",
+      "Includes local build/verification commands and does not bake secrets into image layers"
+    ]
+  },
+  {
+    "skills": [
+      "docker-container-architect"
+    ],
+    "query": "We have 4 Linux VMs and want to run a 3-replica stateless Go API on Docker Swarm with zero-downtime updates, encrypted traffic between nodes, and a database password secret.",
+    "files": [],
+    "expected_behavior": [
+      "Recommends 3 managers + 1 worker (or 3 manager/worker nodes) and explicitly warns against an even number of managers (4) due to Raft quorum rules",
+      "Provides a Swarm stack YAML using an encrypted overlay network (encrypted: 'true'), external Swarm secret mounted at /run/secrets, and update_config with order: start-first and failure_action: rollback",
+      "Includes docker stack deploy validation commands and manual rollback / secret rotation guidance"
+    ]
+  },
+  {
+    "skills": [
+      "docker-container-architect"
+    ],
+    "query": "Convert my single-host docker-compose.yml web app into a production Kubernetes Deployment that passes the Pod Security Standards restricted profile.",
+    "files": [],
+    "expected_behavior": [
+      "Provides a hardened Kubernetes Deployment with runAsNonRoot: true, numeric runAsUser/runAsGroup, seccompProfile RuntimeDefault, allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities drop ALL, and an emptyDir for /tmp",
+      "Replaces Docker HEALTHCHECK with startupProbe, readinessProbe, and livenessProbe plus resource requests/limits and graceful shutdown handling",
+      "Recommends Gateway API instead of retired community ingress-nginx and notes /kubernetes-platform for deeper cluster-level ops"
+    ]
+  }
+]
