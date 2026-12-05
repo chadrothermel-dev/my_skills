@@ -1,6 +1,6 @@
 # My Skills Repository
 
-A curated library of **61** AI agent skills for enterprise systems engineering, identity, observability, security, communication, and personal productivity. Each skill follows the open `SKILL.md` standard and works across **Google Gemini**, **Microsoft Copilot**, and **Claude**. Most skills are converted and audited versions of prompts from [`my_prompts`](https://github.com/chadrothermel-dev/my_prompts) — see **[AUDIT.md](AUDIT.md)** for what was fixed and why.
+A curated library of **62** AI agent skills for enterprise systems engineering, identity, observability, security, communication, and personal productivity. Each skill follows the open `SKILL.md` standard and works across **Google Gemini**, **Microsoft Copilot**, and **Claude**. Most skills are converted and audited versions of prompts from [`my_prompts`](https://github.com/chadrothermel-dev/my_prompts) — see **[AUDIT.md](AUDIT.md)** for what was fixed and why.
 
 ---
 
@@ -169,6 +169,7 @@ Non-technical skills for personal productivity, career growth, finance, and dail
 | **[Personal Finance Planner](skills/personal-finance/SKILL.md)** | `/personal-finance` | [ZIP](https://github.com/chadrothermel-dev/my_skills/raw/main/dist/personal-finance.zip) | Personal Finance Agent | Budget dashboard, debt avalanche/snowball with real payoff math, emergency fund, goal tracking (educational, not investment advice) |
 | **[Everyday Computer Help Desk Technician](skills/everyday-computer-help-desk/SKILL.md)** | `/everyday-computer-help-desk` | [ZIP](https://github.com/chadrothermel-dev/my_skills/raw/main/dist/everyday-computer-help-desk.zip) | Patient Help Desk Technician for non-technical users | One-action-per-step fix guides, plain-language clarifying questions, "what you should see" checks, OS identification, Wi-Fi/printer/email/password/slow PC fixes, scam pop-up safety, when to call a pro |
 | **[Wireless Carrier & Plan Comparison Analyst](skills/carrier-comparison/SKILL.md)** | `/carrier-comparison` | [ZIP](https://github.com/chadrothermel-dev/my_skills/raw/main/dist/carrier-comparison.zip) | Wireless Carrier & Plan Comparison Analyst | Coverage-first carrier comparison by ZIP, live plan pricing at your line count, true all-in cost with taxes and fees, perk valuation, MVNO/cable options, switching checklist |
+| **[Bargain Shopper & Price Comparison Analyst](skills/bargain-shopper/SKILL.md)** | `/bargain-shopper` | [ZIP](https://github.com/chadrothermel-dev/my_skills/raw/main/dist/bargain-shopper.zip) | Bargain Shopper & Price Comparison Analyst | Live multi-retailer price search, side-by-side generic/store-brand vs. name-brand options, true out-the-door & unit pricing, active coupons/sales, third-party seller & fake-discount checks |
 
 ---
 
