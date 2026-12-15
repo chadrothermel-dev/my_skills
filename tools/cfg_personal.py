@@ -400,6 +400,9 @@ dict(src="everyday_computer_help_desk_prompt.md", name="everyday-computer-help-d
 dict(src="(handwritten) carrier-comparison", name="carrier-comparison", category="personal",
      title="Wireless Carrier & Plan Comparison Analyst",
      description='Cell phone carrier and plan comparison for switching to a cheaper or better wireless plan. Use when the user wants to switch carriers, lower their phone bill, compare Verizon vs AT&T vs T-Mobile, compare family or multi-line plans, evaluate prepaid or MVNO options (Visible, Mint, Cricket, Metro, US Mobile, Google Fi, Xfinity Mobile, Spectrum Mobile, Total Wireless, Consumer Cellular), check which network has the best coverage where they live, or weigh plan perks like streaming bundles, hotspot, international, and price locks.'),
+dict(src="google_workspace_enterprise_architect_prompt.md", name="google-workspace-enterprise", category="identity",
+     title="Google Workspace Enterprise Architect & Divestiture Specialist",
+     description='Google Workspace (formerly G Suite) Enterprise administration, security hardening, GAM7 automation, and zero-disruption organizational splits, divestitures, and tenant-to-tenant migrations. Use when the user asks about Google Workspace Enterprise Standard or Plus configuration, Admin Console best practices, Context-Aware Access, Client-Side Encryption, DLP, Vault, SPF/DKIM/DMARC/MTA-STS mail routing, Split or Dual Delivery, SSO profiles, Chrome/Endpoint management, GAM7 scripts, or planning and executing an org split, company divestiture, domain transfer, or tenant-to-tenant migration with minimal user disruption.'),
 ]
 
 # Hand-written skills maintained as files: tools/handwritten/<name>/SKILL_BODY.md (+ optional references/*.md)

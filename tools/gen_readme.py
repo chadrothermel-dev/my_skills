@@ -59,6 +59,7 @@ COMBOS = [
     ("Cloud SIEM, detection & SecOps engineering", "microsoft-sentinel", ["azure-solutions-architect", "cribl-stream", "security-compliance-hardening"]),
     ("Operational delegation & SOP generation", "sop-documentation", ["any technology skill for context"]),
     ("Entra ID / Conditional Access / Intune rollout", "entra-intune-identity", ["security-compliance-hardening", "powershell-expert", "windows-server"]),
+    ("Google Workspace hardening & zero-disruption org splits", "google-workspace-enterprise", ["entra-intune-identity", "it-project-management", "executive-communication"]),
     ("Monitoring & alert-noise cleanup", "monitoring-alerting", ["incident-response", "vmware-vsphere", "azure-solutions-architect"]),
     ("Outage comms, CAB submissions & exec updates", "executive-communication", ["incident-response", "it-project-management"]),
     ("Training a team, workshop or onboarding course", "enterprise-trainer", ["the matching technical skill for subject depth", "sop-documentation", "learning-coach"]),

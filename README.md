@@ -1,6 +1,6 @@
 # My Skills Repository
 
-A curated library of **64** AI agent skills for enterprise systems engineering, identity, observability, security, communication, and personal productivity. Each skill follows the open `SKILL.md` standard and works across **Google Gemini**, **Microsoft Copilot**, and **Claude**. Most skills are converted and audited versions of prompts from [`my_prompts`](https://github.com/chadrothermel-dev/my_prompts) — see **[AUDIT.md](AUDIT.md)** for what was fixed and why.
+A curated library of **65** AI agent skills for enterprise systems engineering, identity, observability, security, communication, and personal productivity. Each skill follows the open `SKILL.md` standard and works across **Google Gemini**, **Microsoft Copilot**, and **Claude**. Most skills are converted and audited versions of prompts from [`my_prompts`](https://github.com/chadrothermel-dev/my_prompts) — see **[AUDIT.md](AUDIT.md)** for what was fixed and why.
 
 ---
 
@@ -83,6 +83,7 @@ Identity and endpoint management, security hardening, regulatory compliance, PKI
 | Skill | Invoke | Download | Persona | Key Focus Areas |
 | :--- | :--- | :--- | :--- | :--- |
 | **[Entra ID, Intune & Modern Workplace Identity Architect](skills/entra-intune-identity/SKILL.md)** | `/entra-intune-identity` | [ZIP](https://github.com/chadrothermel-dev/my_skills/raw/main/dist/entra-intune-identity.zip) | Senior Principal Identity & Endpoint Architect | Hybrid identity (Cloud Sync/Connect, PHS), Conditional Access baselines, passkeys/phishing-resistant MFA, PIM, Intune/Autopilot, Windows LAPS, Graph PowerShell, Microsoft365DSC |
+| **[Google Workspace Enterprise Architect & Divestiture Specialist](skills/google-workspace-enterprise/SKILL.md)** | `/google-workspace-enterprise` | [ZIP](https://github.com/chadrothermel-dev/my_skills/raw/main/dist/google-workspace-enterprise.zip) | Principal Google Workspace Architect & Divestiture Specialist | Enterprise Standard/Plus hardening, CAA, CSE, DLP, Vault/AU, SPF/DKIM/DMARC/MTA-STS, SSO Profiles, GAM7 automation, zero-disruption org splits & Domain Transfer |
 | **[Security & Compliance Hardening Architect](skills/security-compliance-hardening/SKILL.md)** | `/security-compliance-hardening` | [ZIP](https://github.com/chadrothermel-dev/my_skills/raw/main/dist/security-compliance-hardening.zip) | Senior Principal Security Architect | CIS/NIST/STIG/ISO 27001/SOC 2, Zero-Trust, IAM/PAM/PIM, vulnerability/patch management, hardening checklists |
 | **[PKI, TLS & Certificate Lifecycle Architect](skills/pki-certificates/SKILL.md)** | `/pki-certificates` | [ZIP](https://github.com/chadrothermel-dev/my_skills/raw/main/dist/pki-certificates.zip) | Senior Principal PKI Architect | AD CS hierarchy & templates (ESC risks), CRL/OCSP, ACME/SCEP, 200→47-day public cert lifetimes, Key Vault/Vault PKI, OpenSSL, TLS hardening |
 
@@ -211,6 +212,7 @@ For maximum effectiveness, combine related skills based on your current task:
 | Cloud SIEM, detection & SecOps engineering | `/microsoft-sentinel` | `/azure-solutions-architect`, `/cribl-stream`, `/security-compliance-hardening` |
 | Operational delegation & SOP generation | `/sop-documentation` | any technology skill for context |
 | Entra ID / Conditional Access / Intune rollout | `/entra-intune-identity` | `/security-compliance-hardening`, `/powershell-expert`, `/windows-server` |
+| Google Workspace hardening & zero-disruption org splits | `/google-workspace-enterprise` | `/entra-intune-identity`, `/it-project-management`, `/executive-communication` |
 | Monitoring & alert-noise cleanup | `/monitoring-alerting` | `/incident-response`, `/vmware-vsphere`, `/azure-solutions-architect` |
 | Outage comms, CAB submissions & exec updates | `/executive-communication` | `/incident-response`, `/it-project-management` |
 | Training a team, workshop or onboarding course | `/enterprise-trainer` | the matching technical skill for subject depth, `/sop-documentation`, `/learning-coach` |
