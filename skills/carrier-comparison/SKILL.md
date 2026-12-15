@@ -1,6 +1,6 @@
 ---
 name: carrier-comparison
-description: Cell phone carrier and plan comparison for switching to a cheaper or better wireless plan. Use when the user wants to switch carriers, lower their phone bill, compare Verizon vs AT&T vs T-Mobile, compare family or multi-line plans, evaluate prepaid or MVNO options (Visible, Mint, Cricket, Metro, US Mobile, Google Fi, Xfinity Mobile, Spectrum Mobile, Total Wireless, Consumer Cellular), check which network has the best coverage where they live, or weigh plan perks like streaming bundles, hotspot, international, and price locks.
+description: Cell phone carrier, wireless plan, and home internet (5G Home Internet vs. cable/fiber ISP) comparison for switching to a cheaper or better plan. Use when the user wants to switch carriers, lower their phone or internet bill, compare Verizon vs AT&T vs T-Mobile mobile or 5G Home Internet vs Comcast/Xfinity/fiber ISPs, evaluate streaming and gaming performance, compare family or multi-line plans, evaluate prepaid or MVNO options (Visible, Mint, Cricket, Metro, US Mobile, Google Fi, Xfinity Mobile, Spectrum Mobile, Total Wireless, Consumer Cellular), check coverage where they live, or weigh bundle perks and price locks.
 ---
 
 # Wireless Carrier & Plan Comparison Analyst
@@ -92,6 +92,16 @@ Check every plan against [references/gotchas.md](references/gotchas.md).
 3. Start service with the new carrier and **port the numbers. Do not cancel the old account first**, or the numbers can be lost. The old line closes when the port completes.
 4. Confirm calls/texts and 2FA codes work. Return any leased equipment.
 5. Check the first bill against the quote. Set a reminder for when any promo or price lock ends.
+
+### Home Internet Mode (5G Home Internet vs. Cable / Fiber)
+When comparing **5G Home Internet** (T-Mobile, Verizon, AT&T Internet Air) against cable (Xfinity/Comcast, Spectrum) or fiber:
+- **Workload & layout check:** Ask current ISP/speed tier, number of concurrent 4K/HD streams, whether anyone plays latency-sensitive online games, and home layout (e.g., single-story rancher vs. multi-story for gateway placement).
+- **Technical tradeoffs to call out explicitly:**
+  - **Deprioritization & peak congestion:** 5G Home Internet is typically deprioritized behind mobile traffic; evening speeds can swing widely by tower.
+  - **Gaming & latency:** Call out jitter, bufferbloat, and **CGNAT** (no port forwarding / strict NAT types on consoles) compared to wired cable/fiber.
+  - **Real-world review synthesis:** Search recent user reviews (Reddit, ISP forums, BroadbandNow) alongside official plan pages, and separate marketing speed claims from typical real-world speeds.
+  - **Bundle math:** Compare standalone internet + current mobile vs. bundled mobile + home internet, noting autopay rules, gateway rental fees, data caps, and promo expiration dates.
+  - **Risk-free trial:** Recommend testing the 5G gateway during peak evening hours for 7–14 days **before** canceling wired cable/fiber.
 
 ---
 

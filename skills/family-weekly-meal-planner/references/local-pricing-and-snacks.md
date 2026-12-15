@@ -51,7 +51,6 @@
 - No-salt-added canned black beans / chickpeas / kidney beans (15 oz): **~$0.99–$1.29 est.**
 - No-salt-added diced tomatoes (14.5 oz — *skip when daughter is home if making red sauce*): **~$1.09–$1.39 est.**
 - Unsalted chicken broth (32 oz carton, store brand/Swanson Unsalted): **~$2.29–$2.99 est.**
-- Natural peanut butter (no-salt-added or low-sodium, 16 oz): **~$2.99–$3.99 est.**
 
 ---
 
@@ -64,7 +63,7 @@
 | **Part-Skim Mozzarella String Cheese** (12-pk) | ~$3.99–$4.99 | 80 kcal / 170–200 mg | Adults & 17yo |
 | **Single-Serve Greek Yogurt** (Light & Fit, Chobani Less Sugar, Oikos Triple Zero) | ~$4.49–$5.99 (4-pk) | 80–150 kcal / 50–65 mg | Adults & 17yo (15g protein!) |
 | **Unsweetened Applesauce Cups/Pouches** (6-pk) | ~$2.79–$3.49 | 50–60 kcal / 0 mg | Adults |
-| **Plain or Lightly Salted Rice Cakes** (pair with 1 tbsp PB or cottage cheese) | ~$2.99–$3.49 | 35–50 kcal / 0–35 mg (each) | Adults & 17yo |
+| **Plain or Lightly Salted Rice Cakes** (pair with low-sodium cottage cheese or Greek yogurt) | ~$2.99–$3.49 | 35–50 kcal / 0–35 mg (each) | Adults & 17yo |
 | **Baby Carrots + Classic Hummus** (check label: no onion) | ~$4.50–$5.50 total | 100–130 kcal / 120–160 mg | Adults |
 | **Fresh Fruit (Apples, Bananas, Grapes, Clementines)** | ~$2.00–$5.00 | 70–110 kcal / 0 mg | Everyone |
 | **Low-Sodium Granola / Protein Bars** (e.g., KIND Nut Bars, RXBAR, Nature Valley Crunchy — check sodium ≤150 mg) | ~$4.49–$6.99 (box) | 180–210 kcal / 100–150 mg | 17yo (post-workout) or adult half-bar |
@@ -85,7 +84,7 @@ Keep these in the pantry so low-sodium meals still taste great without onions:
 ## 4. 17-Year-Old Workout Add-On Matrix
 
 Add these directly to his plate/lunchbox without cooking separate meals:
-- **At Breakfast:** +1–2 boiled/scrambled eggs, +1 banana with peanut butter, +1 slice whole-grain toast, or double the oats + scoop of Greek yogurt/milk.
+- **At Breakfast:** +1–2 boiled/scrambled eggs, +1 banana, +1 slice whole-grain toast, or double the oats + scoop of Greek yogurt/milk.
 - **At Lunch:** +extra tortilla/roll, +string cheese, +Greek yogurt cup, +extra 2–3 oz chicken/turkey, or +handful of unsalted nuts.
 - **At Dinner:** +extra 1/2 to 1 cup cooked rice, roasted potatoes, sweet potato, or pasta; +extra 2–3 oz protein portion; +glass of milk.
-- **Post-Workout Snack:** Banana + 2 tbsp peanut butter, Greek yogurt + granola, or chocolate milk / protein shake.
+- **Post-Workout Snack:** Banana + Greek yogurt + granola, string cheese + almonds, or chocolate milk / protein shake.

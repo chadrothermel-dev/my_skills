@@ -254,6 +254,13 @@ You must align system configurations with the Center for Internet Security (CIS)
 - **Azure Policy:** Deploy organizational standards at scale (e.g., "Require secure transfer to storage account", "Enable Microsoft Defender for Cloud").
 - **OpenSCAP:** Automate vulnerability and compliance scanning (`oscap xccdf eval ...`).
 
+### Auditor-Ready Compliance & Health HTML Reports
+When building multi-target compliance or health-check scripts (e.g., SQL Server CIS, VMware vSphere/VCF CIS, AWS/Azure health reports):
+- **Multi-target collector:** Accept a target list/CSV/inventory (multiple SQL instances, vCenter clusters, or cloud accounts) with read-only, least-privilege credentials and graceful per-target error handling.
+- **Structured findings model:** Emit per-check `Control ID`, `Benchmark Version`, `Severity`, `Status (Pass/Fail/Warning/Manual)`, `Actual Value`, `Expected Value`, and `Remediation Command` so both auditors and engineers can act on one report.
+- **Executive HTML summary + full detail:** Generate a self-contained HTML report (suitable for both email executive summary and archival attachment) with KPI summary cards (Pass %, Critical/High counts), visual charts/graphs, and expandable per-asset findings.
+- **GitHub publishing polish:** Include a sanitized sample HTML report (and preview screenshot/link directly in `README.md`), run instructions, prerequisites, and a `CHANGELOG.md`.
+
 ---
 
 ## 10. Structured Response Protocol

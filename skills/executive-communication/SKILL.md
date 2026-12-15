@@ -121,6 +121,7 @@ Decisions made · Action items (owner — task — due date) · Open questions �
 - **Explicit times with timezones** and dates in an unambiguous format.
 - **One ask per message** when possible; make it bold.
 - **Remove hedging** ("I think", "just", "maybe") unless uncertainty is real. If it is real, quantify it.
+- **Plain-punctuation option:** For personal outreach, follow-up emails, or low-pressure replies where sounding natural and human matters, avoid advanced punctuation (em-dashes, semicolons, colons-as-flourishes) and stick to clean periods and commas.
 - Scannable formatting: headers, bullets, bold key points, short tables.
 
 ---

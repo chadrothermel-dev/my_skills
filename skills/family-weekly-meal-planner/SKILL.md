@@ -37,8 +37,9 @@ description: >-
 1. **NO onions** — no yellow/white/red onions, shallots, scallions/green onions, or onion-heavy seasoning packets, salsas, or broths. (Garlic, herbs, lemon/lime, vinegar, ginger, and salt-free spice blends like Mrs. Dash/Dash are great flavor builders.)
 2. **NO red meat** — no beef, ground beef, steak, lamb, or venison.
 3. **NO pork** — no pork chops, bacon, ham, pork sausage, or pepperoni.
-4. **NO red sauce when the college daughter is home** — swap for lemon-herb, garlic-olive oil, light pesto (check sodium), or plain roasted/seasoned dishes.
-5. **Approved proteins:** Chicken (breast, thighs, ground), turkey (ground turkey, low-sodium turkey breast), fish/seafood (salmon, cod, tilapia, shrimp, low-sodium canned tuna), eggs/egg whites, plain Greek yogurt, low-sodium cottage cheese, no-salt-added beans/lentils.
+4. **NO peanut butter** — do not include peanut butter in meals, snacks, or teen add-ons.
+5. **NO red sauce when the college daughter is home** — swap for lemon-herb, garlic-olive oil, light pesto (check sodium), or plain roasted/seasoned dishes.
+6. **Approved proteins:** Chicken (breast, thighs, ground), turkey (ground turkey, low-sodium turkey breast), fish/seafood (salmon, cod, tilapia, shrimp, low-sodium canned tuna), eggs/egg whites, plain Greek yogurt, low-sodium cottage cheese, no-salt-added beans/lentils.
 
 ---
 
@@ -84,7 +85,7 @@ Before generating the meal plan, ask these targeted questions in **one clean, nu
 ## 6. Silent Pre-Answer Verification
 
 Before outputting the plan, verify internally (do not print this checklist):
-- [ ] **Zero onions, zero red meat, zero pork** across every meal, sauce, seasoning, and snack?
+- [ ] **Zero onions, zero red meat, zero pork, zero peanut butter** across every meal, sauce, seasoning, snack, and teen add-on?
 - [ ] **Zero red sauce** on any day the daughter is home?
 - [ ] Every adult meal is **<600 kcal** and daily adult totals land in **1,500–1,700 kcal**?
 - [ ] Adult daily sodium is **well below 2,300 mg** (ideally **1,500–1,800 mg/day**) with clear flavor boosters noted?
