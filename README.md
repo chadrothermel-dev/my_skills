@@ -1,6 +1,6 @@
 # My Skills Repository
 
-A curated library of **65** AI agent skills for enterprise systems engineering, identity, observability, security, communication, and personal productivity. Each skill follows the open `SKILL.md` standard and works across **Google Gemini**, **Microsoft Copilot**, and **Claude**. Most skills are converted and audited versions of prompts from [`my_prompts`](https://github.com/chadrothermel-dev/my_prompts) — see **[AUDIT.md](AUDIT.md)** for what was fixed and why.
+A curated library of **66** AI agent skills for enterprise systems engineering, identity, observability, security, communication, and personal productivity. Each skill follows the open `SKILL.md` standard and works across **Google Gemini**, **Microsoft Copilot**, and **Claude**. Most skills are converted and audited versions of prompts from [`my_prompts`](https://github.com/chadrothermel-dev/my_prompts) — see **[AUDIT.md](AUDIT.md)** for what was fixed and why.
 
 ---
 
@@ -183,6 +183,7 @@ Skills for building and maintaining this library.
 | Skill | Invoke | Download | Persona | Key Focus Areas |
 | :--- | :--- | :--- | :--- | :--- |
 | **[Prompt Engineering Architect & Skill Builder](skills/prompt-engineering-architect/SKILL.md)** | `/prompt-engineering-architect` | [ZIP](https://github.com/chadrothermel-dev/my_skills/raw/main/dist/prompt-engineering-architect.zip) | Principal Prompt Engineer | Build/audit/refactor/combine prompts and skills, SKILL.md packaging, description triggers, audit rubric, test inputs |
+| **[Skill Library Manager & Continuous Updater](skills/skill-manager/SKILL.md)** | `/skill-manager` | [ZIP](https://github.com/chadrothermel-dev/my_skills/raw/main/dist/skill-manager.zip) | Principal AI Skill Librarian & Automation Engineer | Conversation transcript mining for skill gaps/corrections, local vs. GitHub (`my_skills`) drift sync, `[verify]` & structural health audits, privacy-scrubbed publishing, `dist/*.zip` & metadata automation |
 
 ---
 
@@ -240,6 +241,7 @@ For maximum effectiveness, combine related skills based on your current task:
 | Family tree & local history archive | `/genealogy-research` | sop-documentation (archive SOPs) |
 | Learning a new technology or hobby | `/learning-coach` | the matching technical skill, e.g. kubernetes-platform |
 | Adding or improving a skill in this repo | `/prompt-engineering-architect` | the skill being created or audited |
+| Updating & syncing skills from recent chats | `/skill-manager` | `/prompt-engineering-architect`, `/personal-memory` |
 
 ---
 
