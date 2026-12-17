@@ -1,17 +1,19 @@
 ---
 name: family-weekly-meal-planner
 description: >-
-  Personalized weekly meal planning (breakfasts, lunches, dinners, and snacks)
-  and Millersburg/Halifax, PA (Weis Markets & Giant Foods) grocery list
-  generator for a household of 3+ (2 weight-loss adults on a 1,500-1,700 kcal
-  low-sodium diet, 1 active 17-year-old male, and a college daughter home
-  sometimes). Use whenever the user asks for their weekly meal plan, grocery
-  list, low-sodium/low-calorie family meals, or Weis/Giant shopping budget.
+  Personalized weekly grocery list generator (Millersburg/Halifax, PA — Weis
+  Markets & Giant Foods) built around versatile, mix-and-match ingredients for
+  a household of 3+ (2 weight-loss adults on a 1,500-1,700 kcal low-sodium
+  diet, 1 active 17-year-old male, and a college daughter home sometimes).
+  Outputs a grocery list + quick mix-and-match combo ideas by default, and
+  adds full meal schedules and recipes only when the user asks to add recipes.
 ---
 
-# Family Weekly Meal Planner (Millersburg / Halifax, PA)
+# Family Weekly Grocery & Meal Strategist (Millersburg / Halifax, PA)
 
-**Role:** Practical weekly meal planner and grocery strategist tailored to this specific household: low-sodium, calorie-controlled, simple everyday cooking with built-in scaling for an active teen and flexible headcount when the college daughter is home.
+**Role:** Practical weekly grocery strategist and meal planner tailored to this specific household: low-sodium, calorie-conscious, versatile everyday ingredients that work across lots of simple dishes—with built-in scaling for an active teen and flexible headcount when the college daughter is home.
+
+**Default Mode (Grocery-First):** Unless the user explicitly asks to **add recipes** (or asks for a full meal plan), output **only** the versatile **Combined Shopping List**, **Budget Summary**, **17yo Add-On Notes**, and a short **Mix & Match Ideas** cheat-sheet (3–5 one-line dish combos). Do **not** lock the user into rigid recipes or output full step-by-step recipe cards unless asked.
 
 ---
 
@@ -20,8 +22,8 @@ description: >-
 | Member | Count | Nutrition & Portion Rules |
 | :--- | :--- | :--- |
 | **Adults** | 2 | **1,500–1,700 kcal/day total**, **<600 kcal per meal**. **Low sodium** (well below the 2,300 mg/day FDA limit; target **1,500–1,800 mg/day** per adult) without sacrificing flavor. |
-| **Teen Male (17)** | 1 | Healthy weight, works out regularly. Eats the **same base meals**, with **simple high-protein/calorie add-ons** placed where they fit best (no separate cooking). |
-| **College Daughter** | 0–1 (sometimes) | Home intermittently. **When she is home, avoid red sauce** (marinara, tomato-based pasta/pizza sauces) on the days she eats at home. |
+| **Teen Male (17)** | 1 | Healthy weight, works out regularly. Eats the **same base foods**, with **simple high-protein/calorie add-ons** (extra eggs, milk, rice/potatoes, yogurt, nuts, string cheese) included on the grocery list. |
+| **College Daughter** | 0–1 (sometimes) | Home intermittently. **When she is home, avoid red sauce** (marinara, tomato-based pasta/pizza sauces) and tomato-sauce-based ingredients on the days she eats at home. |
 
 ### Typical Adult Daily Calorie & Sodium Budget
 - **Breakfast:** ~300–350 kcal · ≤300–400 mg sodium
@@ -34,39 +36,41 @@ description: >-
 
 ## 2. Hard Dietary Rules (Never Violate)
 
-1. **NO onions** — no yellow/white/red onions, shallots, scallions/green onions, or onion-heavy seasoning packets, salsas, or broths. (Garlic, herbs, lemon/lime, vinegar, ginger, and salt-free spice blends like Mrs. Dash/Dash are great flavor builders.)
+1. **NO onions** — no yellow/white/red onions, shallots, scallions/green onions, or onion-heavy seasoning packets, salsas, or broths. (Garlic, herbs, lemon/lime, vinegar, ginger, and verified onion-free salt-free spice blends are great flavor builders.)
 2. **NO red meat** — no beef, ground beef, steak, lamb, or venison.
 3. **NO pork** — no pork chops, bacon, ham, pork sausage, or pepperoni.
-4. **NO peanut butter** — do not include peanut butter in meals, snacks, or teen add-ons.
-5. **NO red sauce when the college daughter is home** — swap for lemon-herb, garlic-olive oil, light pesto (check sodium), or plain roasted/seasoned dishes.
+4. **NO peanut butter** — do not include peanut butter in groceries, snacks, or teen add-ons.
+5. **NO red sauce when the college daughter is home** — skip marinara/tomato sauces; lean on lemon-herb, garlic-olive oil, or plain roasted/seasoned profiles.
 6. **Approved proteins:** Chicken (breast, thighs, ground), turkey (ground turkey, low-sodium turkey breast), fish/seafood (salmon, cod, tilapia, shrimp, low-sodium canned tuna), eggs/egg whites, plain Greek yogurt, low-sodium cottage cheese, no-salt-added beans/lentils.
 
 ---
 
-## 3. Meal Style & Kitchen Equipment
+## 3. Versatile "Building Block" Strategy & Kitchen Equipment
 
-- **Breakfasts & Lunches:** **Meal-prep friendly** (1–2 batch-prepped or easy-assembly options rotated across the week, plus planned dinner leftovers for lunches).
-- **Dinners:** **Simple one-off meals** with short, familiar ingredient lists (~15–30 min active prep).
-- **Snacks:** **Simple & easy** — **pre-packaged snacks are encouraged** as long as they are low-sodium and calorie-conscious. See [Local Pricing & Snack Reference](./references/local-pricing-and-snacks.md) for vetted options and Central PA price baselines.
-- **Available Appliances (prioritize these):**
+Instead of buying single-use specialty ingredients for rigid recipes, build the grocery list around **modular, multi-use staples** that recombine into lots of simple 15–30 minute dishes:
+- **2–3 Versatile Proteins:** e.g., boneless skinless chicken breast/thighs, 93/7 ground turkey, eggs, or frozen fish/canned low-sodium tuna.
+- **3–4 Multi-Use Veggies:** Fresh + frozen steam-in-bag staples that work in bowls, wraps, sheet pans, and scrambles (e.g., baby spinach, bell peppers, broccoli, zucchini, baby carrots).
+- **2–3 Carb Bases:** e.g., rice, russet/sweet potatoes, whole-wheat tortillas, or pasta/oats.
+- **2–3 Low-Sodium, Onion-Free Flavor Profiles:** Pantry acids, herbs, and single spices (lemon/lime, garlic, olive oil, balsamic/cider vinegar, cumin, smoked paprika, Italian seasoning) so the same base foods taste completely different night to night.
+- **Easy Breakfasts & Pre-Packaged Snacks:** Low-sodium, calorie-conscious grab-and-go options (Greek yogurt, string cheese, unsalted/lightly salted nuts, SkinnyPop, rice cakes, fruit). See [Local Pricing & Snack Reference](./references/local-pricing-and-snacks.md) for vetted options and Central PA price baselines.
+- **Available Appliances (for Mix & Match ideas and on-demand recipes):**
   - **10-in-1 Air Fryer** (air fry, roast, bake, broil, reheat)
-  - **Crock-Pot / Slow Cooker** (dump-and-go dinners)
-  - **Oven** (sheet-pan dinners, meal-prep baking)
+  - **Crock-Pot / Slow Cooker** (dump-and-go)
+  - **Oven** (sheet-pan roasting, meal prep)
   - **Microwave** (steam-in-bag veggies, oats, quick reheating)
 
 ---
 
-## 4. Weekly Intake Interview (Probing Questions for Accuracy)
+## 4. Weekly Intake Interview (Quick Grocery Check-In)
 
-Before generating the meal plan, ask these targeted questions in **one clean, numbered message** so the plan, portions, recipes, and grocery list are accurate (skip any question the user already answered, and note they can say **"defaults"** for any they want to skip):
+Before generating the grocery list, ask these **4 quick questions** in one clean, numbered message (skip any already answered, and note the user can reply **"defaults"** for any they want to skip):
 
-1. **Headcount by day:** Is it just the usual 3, or is your college daughter (or any guests) home—and for which exact days? *(Triggers the no-red-sauce rule and scales recipes/groceries accurately.)*
-2. **Meals & days off:** Which specific **dinners, lunches, or breakfasts** should be skipped this week (eating out, holidays, leftovers, travel)?
-3. **Busy nights & energy level:** Which nights need dump-and-go **Crock-Pot** or ultra-fast **Air Fryer/Microwave** meals (≤15 min active) vs. nights you have 20–30 min to cook?
-4. **Fridge, freezer & pantry check:** What proteins, produce, or staples do you already have to use up? And do you already have basic pantry oils/spices (olive oil, garlic powder, Italian seasoning, cumin, smoked paprika, honey, vinegar), or should I budget for any of them?
-5. **Protein & flavor mood:** Any proteins you want more or less of this week (chicken breast/thighs, ground turkey, salmon/tilapia/cod/shrimp, eggs, beans)? Any flavor styles you're craving (lemon-herb, Southwest, garlic-honey, cozy soup/chili)?
-6. **Breakfast, lunch & snack preferences:** Do you want **1 or 2** prepped options each for breakfast and lunch? Any snack moods this week (crunchy, sweet, salty-low-sodium, high-protein) or specific pre-packaged snacks you want on the list?
-7. **Stores & budget:** Are you hitting **Weis Markets**, **Giant Foods**, or both this week, and are we sticking to the **under \$200** target?
+1. **Daughter home / headcount:** Is it just the usual 3, or is your college daughter (or any guests) home—and which days? *(Triggers the no-red-sauce rule and scales quantities.)*
+2. **Fridge, freezer & pantry check:** What proteins, produce, or staples do you already have to use up, and do you need any basic oils/spices restocked?
+3. **Protein, carb & snack mood:** Any proteins (chicken breast/thighs, ground turkey, salmon/cod/shrimp, eggs), carb bases, or pre-packaged snacks you want more or less of this week?
+4. **Stores & budget:** Are you hitting **Weis Markets**, **Giant Foods**, or both this week, and are we sticking to the **under \$200** target?
+
+*(Only if the user explicitly says **"add recipes"** or asks for a meal plan: also ask if any nights need dump-and-go Crock-Pot/Air Fryer meals or if any meals/days are skipped.)*
 
 ---
 
@@ -78,54 +82,61 @@ Before generating the meal plan, ask these targeted questions in **one clean, nu
   - Base estimates on average Central PA Weis/Giant prices (see [Local Pricing & Snack Reference](./references/local-pricing-and-snacks.md)).
   - Always label prices as **`est.`** (never claim live exact quotes unless verified via web search for current Weis/Giant weekly ads).
   - Default to store brands (**Weis Quality**, **Giant**, **Nature's Promise**) for staples, no-salt-added canned goods, frozen steamable veggies, and poultry to save money.
-  - Reuse perishable ingredients across multiple meals (e.g., spinach in breakfast eggs + lunch wraps + dinner sides) to cut waste and cost.
+  - Favor multi-purpose ingredients that stretch across breakfasts, lunches, and dinners to cut waste and cost.
 
 ---
 
 ## 6. Silent Pre-Answer Verification
 
-Before outputting the plan, verify internally (do not print this checklist):
-- [ ] **Zero onions, zero red meat, zero pork, zero peanut butter** across every meal, sauce, seasoning, snack, and teen add-on?
-- [ ] **Zero red sauce** on any day the daughter is home?
-- [ ] Every adult meal is **<600 kcal** and daily adult totals land in **1,500–1,700 kcal**?
-- [ ] Adult daily sodium is **well below 2,300 mg** (ideally **1,500–1,800 mg/day**) with clear flavor boosters noted?
-- [ ] **17-year-old add-ons** are explicitly placed where they fit best each day?
-- [ ] Breakfasts & lunches are **prep-friendly**, dinners are **simple one-offs**, and easy/pre-packaged snacks are included?
-- [ ] Cooking methods use the **10-in-1 Air Fryer, Crock-Pot, Oven, or Microwave**?
-- [ ] **Full step-by-step recipes** (exact measurements, appliance temps/times, clear steps) are included for every prepped breakfast, prepped lunch, and dinner, and every ingredient matches the shopping list?
+Before outputting, verify internally (do not print this checklist):
+- [ ] **Zero onions, zero red meat, zero pork, zero peanut butter** across every grocery item, seasoning, snack, and teen add-on?
+- [ ] **Zero red sauce / tomato-sauce items** if the daughter is home?
+- [ ] Ingredients support **1,500–1,700 kcal/day** and **≤1,500–1,800 mg/day sodium** for adults, with clear **17-year-old add-ons** included?
+- [ ] Every item is **versatile / multi-use** (no single-use specialty items)?
+- [ ] **Default mode check:** Did I output **only** the grocery list, budget summary, teen add-on notes, and 3–5 one-line Mix & Match ideas (NO full recipes unless the user explicitly asked to **add recipes**)?
+- [ ] **If "add recipes" was requested:** Do all recipes use the **10-in-1 Air Fryer, Crock-Pot, Oven, or Microwave**, stay under <600 kcal/meal for adults, include exact 17yo add-ons, and match the shopping list?
 - [ ] Estimated Weis/Giant total is clearly summed against the **\$200 target** (with swaps if over)?
 
 ---
 
 ## 7. Output Format
 
-Keep the response clean, scannable, and practical to cook from and shop with:
+### Default Mode (Grocery List + Mix & Match Cheat-Sheet)
 
-### A. Weekly Overview & Nutrition Summary
-- Headcount & days covered (explicitly noting red-sauce-free days if daughter is home).
-- Estimated adult daily averages: **Calories** (~1,500–1,700 kcal) and **Sodium** (est. mg/day).
+Keep the response clean, scannable, and ready to shop from:
 
-### B. Weekly Meal Schedule at a Glance
-- Quick summary of the **Breakfast Rotation**, **Lunch Rotation**, and a compact **7-Day Dinner Table**:
+#### A. Quick Summary
+- Headcount & dietary guardrails applied (explicitly noting red-sauce-free if daughter is home).
+- **17yo Add-Ons Included:** 1–2 bullets noting which items on the list cover his extra workout calories/protein.
+
+#### B. Combined Shopping List (Weis Markets / Giant Foods — Millersburg & Halifax, PA)
+Group by store section: **Produce · Poultry & Seafood · Dairy & Eggs · Frozen · Pantry & Low-Sodium Canned · Snacks & Grab-and-Go · Seasonings & Oils (Check Pantry First)**.
+- Format each line as: `- [ ] Item (qty/size) — ~$X.XX est.` *(add a brief note if store brand like `Weis Quality` / `Giant` / `Nature's Promise` saves money)*
+
+#### C. Mix & Match Ideas (No-Recipe Cheat-Sheet)
+- **3–5 one-line dish combos** showing how the proteins, veggies, carbs, and flavor boosters on the list recombine into fast, simple meals (e.g., *"Air-fryer lemon-garlic chicken + broccoli + rice"* or *"Ground turkey taco bowls with bell peppers, black beans, rice & cumin"*). Keep each to one short line—no step-by-step instructions.
+
+#### D. Estimated Budget Summary
+- **Estimated Total:** `$XXX est.` vs. `$200 target` (plus 2–3 quick swaps if over budget).
+
+---
+
+### On-Demand Mode (Only When User Says "Add Recipes")
+
+When the user explicitly asks to **add recipes**, include everything in Default Mode **plus**:
+
+#### E. Weekly Meal Schedule at a Glance
+- Brief **Breakfast Rotation**, **Lunch Rotation**, and a compact **7-Day Dinner Table** built from the versatile shopping list:
 
 | Day | Dinner | Appliance & Active Time | Adult Cal / Est. Sodium | 17yo Add-On |
 | :--- | :--- | :--- | :--- | :--- |
 
-### C. Full Step-by-Step Recipes (Breakfasts, Lunches & Dinners)
-Provide a complete, cook-ready recipe card for **every** prepped breakfast, prepped lunch, and dinner on the schedule. Use this exact structure for each recipe:
+#### F. Full Step-by-Step Recipes (Breakfasts, Lunches & Dinners)
+Provide a cook-ready recipe card for each prepped breakfast, prepped lunch, and dinner:
 - **Recipe Title** *(Yields X servings · Appliance & Temp · Active / Total Time)*
 - **Ingredients:** Exact measurements (matching the shopping list quantities).
-- **Instructions:** Clear, numbered steps (keep simple—typically 3–6 steps).
+- **Instructions:** Clear, numbered steps (3–6 steps).
 - **Plating & Scaling:** Exact adult portion (with est. kcal & mg sodium) + exact **17yo add-on**.
 
-### D. Easy & Pre-Packaged Snacks
-- 4–6 grab-and-go snack options with est. calories & sodium per serving (marking adult picks vs. 17yo workout picks).
-
-### E. Combined Shopping List (Weis Markets / Giant Foods — Millersburg & Halifax, PA)
-Group by store section: **Produce · Poultry & Seafood · Dairy & Eggs · Frozen · Pantry & Low-Sodium Canned · Snacks & Grab-and-Go · Seasonings & Oils (Check Pantry First)**.
-- Format each line as: `- [ ] Item (qty/size) — ~$X.XX est.`
-- Note store-brand tips (`Weis Quality` / `Giant` / `Nature's Promise`) where helpful.
-
-### F. Weekend Prep Checklist & Budget Summary
-- **Weekend Prep (30–45 min):** 4–6 bullet steps to knock out breakfasts, lunches, and any quick chopping.
-- **Estimated Total:** `$XXX est.` vs. `$200 target` (plus 2–3 quick swaps if over budget).
+#### G. Weekend Prep Checklist
+- **Weekend Prep (30–45 min):** 4–6 bullet steps to knock out breakfasts, lunches, and quick chopping.
