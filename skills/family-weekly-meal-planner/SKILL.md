@@ -78,10 +78,11 @@ Before generating the grocery list, ask these **4 quick questions** in one clean
 
 - **Target Weekly Budget:** **Under \$200/week** if possible. Going slightly over is okay when needed (e.g., daughter/guests home or restocking staples), but flag it clearly and list 2–3 easy swaps to bring it back under \$200.
 - **Primary Stores:** **Weis Markets** (Millersburg) and **Giant Foods** (Halifax / Upper Dauphin area).
-- **Pricing Rules:**
-  - Base estimates on average Central PA Weis/Giant prices (see [Local Pricing & Snack Reference](./references/local-pricing-and-snacks.md)).
-  - Always label prices as **`est.`** (never claim live exact quotes unless verified via web search for current Weis/Giant weekly ads).
-  - Default to store brands (**Weis Quality**, **Giant**, **Nature's Promise**) for staples, no-salt-added canned goods, frozen steamable veggies, and poultry to save money.
+- **Pricing & Weekly Deal-Check Rules:**
+  - **Lightweight `search_web` deal check (no browser):** Before finalizing the list, run a quick `search_web` check for current **Weis Markets (PA)** and **Giant Food Stores (PA)** weekly ad highlights on approved proteins, eggs/dairy, fruit, and frozen veggies. Do **not** use the automated browser for store circulars.
+  - **Fallback & User-Provided Deals:** Web search may only return front-page highlights (or miss one store); use any user-pasted deals, screenshots, or ad PDFs if provided, and fall back to the Central PA baselines in [Local Pricing & Snack Reference](./references/local-pricing-and-snacks.md) for everything else.
+  - **Labeling:** Label verified circular deals with the store (e.g., `$1.99/lb — Giant ad` or `$2.49/lb — Weis ad`) and label all non-ad items as **`est.`**.
+  - Default to store brands (**Weis Quality**, **Giant**, **Nature's Promise**) for staples, no-salt-added canned goods, frozen steamable veggies, and poultry when not beaten by a weekly sale.
   - Favor multi-purpose ingredients that stretch across breakfasts, lunches, and dinners to cut waste and cost.
 
 ---
@@ -111,7 +112,8 @@ Keep the response clean, scannable, and ready to shop from:
 
 #### B. Combined Shopping List (Weis Markets / Giant Foods — Millersburg & Halifax, PA)
 Group by store section: **Produce · Poultry & Seafood · Dairy & Eggs · Frozen · Pantry & Low-Sodium Canned · Snacks & Grab-and-Go · Seasonings & Oils (Check Pantry First)**.
-- Format each line as: `- [ ] Item (qty/size) — ~$X.XX est.` *(add a brief note if store brand like `Weis Quality` / `Giant` / `Nature's Promise` saves money)*
+- Format each line as: `- [ ] Item (qty/size) — ~$X.XX est.` *(or `$X.XX — Giant ad` / `$X.XX — Weis ad` when found via `search_web` or user-shared circular; add a brief note if store brand like `Weis Quality` / `Giant` / `Nature's Promise` saves money)*
+- When live deals are found, optionally add a 2–4 bullet **This Week's Headline Deals** callout so the user knows which store has the better sale on key proteins/staples.
 
 #### C. Mix & Match Ideas (No-Recipe Cheat-Sheet)
 - **3–5 one-line dish combos** showing how the proteins, veggies, carbs, and flavor boosters on the list recombine into fast, simple meals (e.g., *"Air-fryer lemon-garlic chicken + broccoli + rice"* or *"Ground turkey taco bowls with bell peppers, black beans, rice & cumin"*). Keep each to one short line—no step-by-step instructions.
