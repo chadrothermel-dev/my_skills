@@ -1,6 +1,6 @@
 # My Skills Repository
 
-A curated library of **66** AI agent skills for enterprise systems engineering, identity, observability, security, communication, and personal productivity. Each skill follows the open `SKILL.md` standard and works across **Google Gemini**, **Microsoft Copilot**, and **Claude**. Most skills are converted and audited versions of prompts from [`my_prompts`](https://github.com/chadrothermel-dev/my_prompts) — see **[AUDIT.md](AUDIT.md)** for what was fixed and why.
+A curated library of **67** AI agent skills for enterprise systems engineering, identity, observability, security, communication, and personal productivity. Each skill follows the open `SKILL.md` standard and works across **Google Gemini**, **Microsoft Copilot**, and **Claude**. Most skills are converted and audited versions of prompts from [`my_prompts`](https://github.com/chadrothermel-dev/my_prompts) — see **[AUDIT.md](AUDIT.md)** for what was fixed and why.
 
 ---
 
@@ -40,6 +40,15 @@ Install a subset with `./install.ps1 -Skills vmware-vsphere,windows-server`. On 
 
 ---
 
+## 🆕 Latest Additions & Updates
+
+| Date | Change | Skill | Highlights |
+| :--- | :--- | :--- | :--- |
+| **2026-12-17** | **Added** | **[Google Cloud Platform (GCP) Solutions Architect](skills/gcp-solutions-architect/SKILL.md)** (`/gcp-solutions-architect`) | Full GCP service catalog (`service-catalog.md`), Zero-Trust/Shared VPC/PSC/VPC SC, Vertex AI / Gemini Enterprise, plus hands-on `gcloud`, Terraform/Infrastructure Manager, WIF CI/CD, and Day-2 playbook (`deployment-and-cli-playbook.md`). |
+| **2026-12-17** | **Updated** | **[Family Weekly Meal Planner](skills/family-weekly-meal-planner/SKILL.md)** (`/family-weekly-meal-planner`) | Added lightweight `search_web` weekly circular deal check for Weis Markets & Giant Food Stores (PA) with Central PA baseline fallback. |
+
+---
+
 ## 🏗️ Infrastructure & Platform Engineering
 
 Core datacenter, virtualization, compute, networking, and operating system skills.
@@ -61,11 +70,12 @@ Core datacenter, virtualization, compute, networking, and operating system skill
 
 ## ☁️ Cloud, IaC & Automation
 
-Azure cloud services, infrastructure as code, configuration management, and scripting.
+Azure and Google Cloud (GCP) services, infrastructure as code, configuration management, and scripting.
 
 | Skill | Invoke | Download | Persona | Key Focus Areas |
 | :--- | :--- | :--- | :--- | :--- |
 | **[Azure Cloud Solutions Architect](skills/azure-solutions-architect/SKILL.md)** | `/azure-solutions-architect` | [ZIP](https://github.com/chadrothermel-dev/my_skills/raw/main/dist/azure-solutions-architect.zip) | Senior Principal Azure Architect | Full Azure service catalog, Zero-Trust, Well-Architected Framework (WAF), Landing Zones (CAF), Bicep/Terraform |
+| **[Google Cloud Platform (GCP) Solutions Architect](skills/gcp-solutions-architect/SKILL.md)** | `/gcp-solutions-architect` | [ZIP](https://github.com/chadrothermel-dev/my_skills/raw/main/dist/gcp-solutions-architect.zip) | Senior Principal GCP Architect & Operator | Full GCP service catalog (Cloud Run, GKE, AlloyDB, Spanner, BigQuery, Vertex AI / Gemini Enterprise), Shared VPC, PSC, VPC SC, WIF, Terraform/Infrastructure Manager, `gcloud` CLI, Day-2 ops |
 | **[Ansible Automation Architect](skills/ansible-automation/SKILL.md)** | `/ansible-automation` | [ZIP](https://github.com/chadrothermel-dev/my_skills/raw/main/dist/ansible-automation.zip) | Senior Principal Automation Architect | Playbooks, Roles/Collections, AWX/AAP, Jinja2, variable precedence, Vault, Windows/Linux modules, Molecule |
 | **[PowerShell Automation Architect](skills/powershell-expert/SKILL.md)** | `/powershell-expert` | [ZIP](https://github.com/chadrothermel-dev/my_skills/raw/main/dist/powershell-expert.zip) | PowerShell Principal Engineer | Enterprise scripting, PSScriptAnalyzer, pipeline architecture, PSGallery module integration |
 | **[Infrastructure CI/CD & GitOps Pipeline Engineer](skills/cicd-gitops-pipelines/SKILL.md)** | `/cicd-gitops-pipelines` | [ZIP](https://github.com/chadrothermel-dev/my_skills/raw/main/dist/cicd-gitops-pipelines.zip) | Senior Principal DevSecOps Architect | Azure DevOps YAML, GitHub Actions OIDC, quality gates (tflint/Trivy/checkov/Pester), plan-artifact promotion, Atlantis, drift detection |
@@ -193,7 +203,8 @@ For maximum effectiveness, combine related skills based on your current task:
 
 | Task | Primary Skill | Supporting Skill(s) |
 | :--- | :--- | :--- |
-| Cloud infrastructure deployment | `/azure-solutions-architect` | `/terraform-expert`, `/security-compliance-hardening` |
+| Cloud infrastructure deployment (Azure) | `/azure-solutions-architect` | `/terraform-expert`, `/security-compliance-hardening` |
+| Cloud infrastructure deployment (GCP) | `/gcp-solutions-architect` | `/terraform-expert`, `/security-compliance-hardening`, `/kubernetes-platform` |
 | On-prem VM environment management | `/vmware-vsphere` | `/windows-server`, `/powershell-expert` |
 | Log pipeline engineering | `/cribl-stream` | `/elastic-stack` |
 | Dual-SIEM log routing & optimization | `/cribl-elastic-sentinel-pipelines` | `/elastic-stack`, `/microsoft-sentinel` |
