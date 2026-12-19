@@ -134,6 +134,16 @@ Then **Settings → Pages → Source: GitHub Actions**. Confirm action versions 
 | Map tiles missing | API key restricted to localhost or missing | Add the production domain to the key's allowed referrers |
 | Mixed-content errors | `http://` resources on an `https://` page | Use `https://` URLs everywhere |
 
+### 7. Ship It: Screenshots, Analytics, Releases & Code Signing
+
+- **README screenshots:** Capture real UI screenshots (e.g., headless Playwright at desktop width `1280×800`, or browser devtools) into `docs/screenshots/`, inspect them visually before committing, and embed with relative Markdown paths (`![Dashboard](docs/screenshots/home.png)`). Scrub any personal data, IPs, or tokens first.
+- **Privacy-friendly analytics:** For static sites without cookie banners, **Cloudflare Web Analytics** gives lightweight page-view tracking via a single `<script>` beacon (works on GitHub Pages and Cloudflare Pages) [verify current free-tier limits].
+- **Desktop / `.exe` releases:** Build in GitHub Actions (e.g., `windows-latest` runner for PyInstaller/Tauri/Electron) triggered by version tags (`v*`), and attach artifacts to **GitHub Releases** instead of committing binaries to the repo.
+- **Windows code signing reality check:**
+  - *Self-signed certificate:* Free for local testing, **still shows SmartScreen/untrusted warnings** on other people's PCs unless they manually trust your root cert.
+  - *Trusted OV/EV or cloud signing (e.g., Azure Trusted Signing, DigiCert, Sectigo):* Costs money and identity verification — required if distributing publicly without warnings [verify current pricing & individual-developer eligibility].
+  - *No cert yet:* Publish SHA-256 checksums alongside the GitHub Release asset and document clearly that SmartScreen may prompt until signed.
+
 ---
 
 ## Structured Response Protocol

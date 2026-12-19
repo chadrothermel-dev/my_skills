@@ -105,6 +105,7 @@ For every approved change:
    - Rebuild zips: `python tools/pack_zips.py --clean` and verify with `python tools/pack_zips.py --check`.
    - Update `README.md` (total skill count, category table row with `[ZIP]` link, and Recommended Combinations if applicable).
    - Update `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` (skill count and minor/patch version bump).
+   - Refresh the GitHub repository description so the skill count matches (`gh repo edit --description "<N> audited expert skills..."`).
 4. **Make available immediately (Local Install)**:
    - Copy updated skill folder(s) to `C:\Users\chadr\.gemini\config\skills\<name>\` (replacing stale files cleanly).
    - Optionally mirror to `~\.claude\skills\` via `./install.ps1 -Skills <name>` if the user uses Claude Code.
@@ -129,4 +130,4 @@ If the user wants this to run on a recurring schedule (e.g., weekly skill-librar
 - **Always** keep `SKILL.md` files concise (target 120–260 lines); offload large catalogs or scripts into `references/` or `scripts/`.
 - **Accuracy:** never invent conversation history, skill usage counts, or version numbers — base every recommendation on actual output from `scan_conversations.py`, `audit_skills.py`, or verified official documentation.
 
-*Last reviewed: 2026-12-15*
+*Last reviewed: 2026-12-19*
