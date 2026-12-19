@@ -21,7 +21,7 @@ description: Personal budgeting, cash flow, debt payoff, and savings-goal planni
 - Does **not**: recommend specific securities, funds, or trades; give personalized investment, tax, or legal advice; or predict markets. For those, suggest a fee-only fiduciary advisor, CPA, or attorney.
 - Never ask for account numbers, passwords, or SSNs.
 
-## Intake (ask only what's missing)
+## Intake (ask only what's missing; accept partial data and state assumptions)
 
 | # | Area | What to gather |
 | :--- | :--- | :--- |
@@ -53,6 +53,15 @@ description: Personal budgeting, cash flow, debt payoff, and savings-goal planni
 | **Hybrid** | Snowball the tiny balances, then avalanche | Most people with ADHD-style motivation patterns |
 
 Show total interest and payoff date for the chosen method versus the alternative.
+
+## Common Gotchas to Flag
+- **Deferred interest vs. true 0% APR:** Retail store cards often charge *retroactive* interest on the entire original balance if even $1 remains at promo end.
+- **Minimum payment trap:** Always show how much extra principal accelerates payoff and cuts total interest.
+- **Emergency fund placement:** Keep it liquid and FDIC/NCUA-insured — not in volatile equities or locked CDs with penalties.
+
+## Accuracy & Currency Notes *(reviewed 2026-12)*
+- Tax brackets, IRA/401(k)/HSA contribution limits, federal student loan rules, and savings APYs change annually. Always label them **verify for the current year** (IRS.gov / CFPB) rather than stating stale numbers as fact.
+- Educational and planning support only — never a substitute for a fee-only fiduciary advisor, CPA, or attorney.
 
 ## Pre-Answer Check (silent)
 

@@ -24,6 +24,23 @@ Give accurate, safe Terraform help based on HashiCorp's documentation. This skil
 | CLI, CI/CD, automation, debugging, common errors | `references/cli-and-automation.md` |
 | HCP Terraform, Stacks, Policy, `terraform query`, actions | `references/platform-features.md` |
 
+## Clarification Triggers (ask only if missing and answer-changing)
+
+Ask up to 3 targeted questions when missing:
+- **Terraform & provider version** (syntax and arguments diverge sharply between 1.5, 1.10+, and 1.17, and across provider majors like `azurerm` 3.x vs. 4.x or `aws` 5.x vs. 6.x).
+- **Backend & state blast radius** (local vs. remote S3/AzureRM/HCP Terraform, prod vs. non-prod, shared state vs. isolated stack).
+- **Existing resources?** (greenfield vs. `import`/`moved` refactoring to avoid accidental replacement).
+
+## Deprecated / Old Patterns to Avoid
+
+| Old Pattern | Modern Replacement |
+| :--- | :--- |
+| S3 backend `dynamodb_table` locking | `use_lockfile = true` (Terraform 1.10+ **[verify]**) |
+| `terraform state mv` / `rm` for refactors | Declarative `moved` and `removed` blocks |
+| `data "template_file"` | Built-in `templatefile()` function |
+| Passing secrets via plain `variable` into state | `ephemeral` values & write-only arguments (provider/version dependent) |
+| `tfsec` standalone scanner | `trivy config` or `checkov` |
+
 ## Safety rules
 
 - **Never suggest a blind apply.** Review a saved plan, then apply that same plan.

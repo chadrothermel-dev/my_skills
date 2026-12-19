@@ -25,6 +25,14 @@ It covers five core service areas:
 The output is a structured, actionable design document the user can hand to
 stakeholders, architects, or an implementation team.
 
+## How to Work (applies to every response)
+
+1. **Clarify only what changes the answer.** Ask up to 3 targeted questions per round (max 2–3 rounds) when missing topology, RPO/RTO, or compliance requirements would materially change the architecture. If the user says "use defaults" or pastes a resource export, state your assumptions in one line and proceed.
+2. **Match depth to the request.** A quick question (e.g., LRS vs. ZRS vs. GRS) gets a direct answer. A full BCDR design request gets the complete `azure-bcdr-design.md` workflow below.
+3. **Check silently.** Run pre-answer checks internally; never print checklists or `<verification>` tags.
+4. **Verify anything version-sensitive.** Azure regional pairing exceptions, SKU limits, SLA figures, and Backup/ASR retention limits change. Confirm against official Microsoft Learn docs or mark **[verify]**. Never invent Azure SKUs, policies, or CLI flags.
+5. **Safe by default.** Call out disruptive failover, purge, or delete steps in **bold** and include validation and failback procedures.
+
 ## Quick Start
 
 When the user asks for an Azure BCDR review or design document, follow the
@@ -136,3 +144,10 @@ into:
    replication but not automatic failover. RA-GRS or RA-GZRS is needed for
    read access during an outage, and a failover procedure must still be
    documented and tested.
+
+## Ground Rules & Accuracy Notes *(reviewed 2026-12)*
+
+- **Never** assume failover is automatic for GRS, Azure Backup, or single-region PaaS — document who triggers failover, DNS updates, and failback.
+- **Always** map Entra ID and Key Vault dependencies before finalizing workload RPO/RTOs.
+- **Verify current Azure facts:** Newer Azure regions do not all have traditional regional pairs (check Microsoft Learn for zone-redundant / multi-region guidance **[verify]**). Key Vault soft-delete is enabled by default, and Azure Backup supports immutable vaults **[verify]** current SKU/region support.
+- Combine with `/bcdr-recovery-architect` for hybrid/multi-vendor DR and `/azure-solutions-architect` for landing-zone topology.

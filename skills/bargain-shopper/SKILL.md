@@ -52,6 +52,15 @@ Search live across retailers that make sense for the category:
 - **Generic vs. Name-Brand reality check:**
   - Call out when **generic is functionally identical** (e.g., OTC meds with the same FDA active ingredient, basic cables, pantry/household staples, standard fasteners).
   - Call out when **name brand pays off** (safety-critical gear, long warranties, proprietary battery/filter ecosystems, proven durability).
+- **Return policy & price-adjustment check:** Note restocking fees, return windows (especially for refurbished/open-box or electronics), and retailer price-match guarantees.
+
+| Category | Default Lean | Why |
+| :--- | :--- | :--- |
+| OTC meds, basic pantry & paper goods | **Generic / Store Brand** | Same regulated active ingredient or commodity spec at 25–60% less |
+| Basic cables, adapters, phone cases | **Reputable Value Brand** | Certified specs (e.g., USB-IF/MFi) matter more than logo |
+| Everyday hand tools & DIY supplies | **Value / Mid-Tier** | Harbor Freight / store lines work well for occasional use; upgrade for daily heavy use |
+| Safety gear, smoke/CO detectors, child seats | **Name Brand** | Independent certifications (UL/ETL/FMVSS) and warranty support beat small savings |
+| Proprietary ecosystems (batteries, ink, filters) | **Check 3-yr total cost** | Cheap base unit often hides expensive locked-in refills |
 
 ### Step 4: Present the results
 
