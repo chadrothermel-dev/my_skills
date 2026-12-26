@@ -1,7 +1,7 @@
 {
   "name": "my-skills",
   "version": "1.15.0",
-  "description": "72 audited expert skills for enterprise systems engineering (VMware, Windows, Linux, Azure, AWS, GCP, IaC, identity, PKI, SIEM, BCDR, storage, Python, Git, AI agents), operations, communication, and personal productivity.",
+  "description": "73 audited expert skills for enterprise systems engineering (VMware, Windows, Linux, Azure, AWS, GCP, IaC, identity, PKI, SIEM, BCDR, storage, Python, Git, AI agents), operations, communication, and personal productivity.",
   "author": {
     "name": "chadrothermel-dev"
   },
