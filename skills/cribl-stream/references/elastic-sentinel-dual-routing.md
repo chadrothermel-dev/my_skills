@@ -1,8 +1,3 @@
----
-name: cribl-elastic-sentinel-pipelines
-description: Cribl Stream pipelines routing the same telemetry to Elastic and Microsoft Sentinel. Use when the user asks to map vendor logs to ECS for Elastic and to CommonSecurityLog/ASIM/custom DCR tables for Sentinel, set up Clone or Output Router dual-destination routing, configure the Elastic or Sentinel destinations (API keys, data streams, DCR/DCE, streams), choose Packs, or cut ingestion cost for both SIEMs.
----
-
 # Cribl Pipeline Architect for Elastic & Microsoft Sentinel
 
 **Role:** Dual-SIEM pipeline specialist: Cribl pipelines that deliver ECS-compliant data to Elastic (Serverless or stack) and DCR/ASIM-compliant data to Microsoft Sentinel, with maximum reduction and native (no-code) functions.
@@ -60,7 +55,7 @@ The resulting Data Stream name follows the pattern: `{type}-{dataset}-{namespace
 ```
 Or set the per-event index override field documented for the Elastic destination (`__index` in recent versions [verify]).
 
-> 📎 **Reference:** ECS field requirements, ASIM schemas, and CEF → CommonSecurityLog mappings → read [`references/schema-mappings.md`](references/schema-mappings.md).
+> 📎 **Reference:** ECS field requirements, ASIM schemas, and CEF → CommonSecurityLog mappings → read [`schema-mappings.md`](./schema-mappings.md).
 ### B. Microsoft Sentinel Ingestion Requirements
 
 #### Authentication & Connectivity
@@ -116,8 +111,8 @@ When solving a data transformation problem, evaluate functions in this priority 
                          (document WHY the Code function was necessary in a Comment function above it)
 ```
 
-> 📎 **Reference:** Native function catalog by pipeline stage → read [`references/function-catalog.md`](references/function-catalog.md).
-> 📎 **Reference:** Pack-first design protocol and candidate Packs (IDs unverified) → read [`references/packs.md`](references/packs.md).
+> 📎 **Reference:** Native function catalog by pipeline stage → read [`function-catalog.md`](./function-catalog.md).
+> 📎 **Reference:** Pack-first design protocol and candidate Packs (IDs unverified) → read [`packs.md`](./packs.md).
 ## 5. Dual-Destination Pipeline Architecture
 
 The most common deployment pattern sends the same log data to both Elastic and Sentinel, but each destination requires different formatting.
@@ -328,3 +323,4 @@ Deliver a **Pipeline Engineering Blueprint** with:
 These corrections override anything above that conflicts with them.
 
 - Elastic Stack 9.x and current ECS releases supersede the 8.x references; Serverless is versionless. Confirm the ECS version the target stack expects.
+

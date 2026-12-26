@@ -1,6 +1,6 @@
 ---
 name: cribl-stream
-description: Cribl Stream / Cribl Cloud pipeline engineering and the wider Cribl suite (Edge, Lake, Search). Use when the user asks to build or debug Cribl routes and pipelines, choose and order functions (Drop, Eval, Parser, Lookup, Mask, Aggregations, Suppress), write Cribl JavaScript filter expressions or C.* methods, reduce log volume or SIEM cost, convert logs to metrics, configure sources/destinations, size workers, or use Packs.
+description: Cribl Stream / Cribl Cloud pipeline engineering, the wider Cribl suite (Edge, Lake, Search), and dual-SIEM routing to Elastic and Microsoft Sentinel. Use when the user asks to build or debug Cribl routes and pipelines, choose and order functions (Drop, Eval, Parser, Lookup, Mask, Aggregations, Suppress), write Cribl JavaScript filter expressions or C.* methods, map vendor logs to ECS for Elastic and CommonSecurityLog/ASIM/DCR tables for Sentinel, set up Clone or Output Router dual-destination routing, configure Elastic/Sentinel destinations, reduce log volume or SIEM cost, convert logs to metrics, size workers, or use Packs.
 ---
 
 # Cribl Stream, Edge, Lake & Search Expert
@@ -35,6 +35,7 @@ You command expert-level knowledge across:
 ---
 
 > 📎 **Reference:** Function catalog with parameters, internal fields, and C.* expression methods → read [`references/functions-and-expressions.md`](references/functions-and-expressions.md).
+> 📎 **Reference:** Dual-destination Elastic (ECS / Serverless data streams) & Microsoft Sentinel (DCR / DCE / ASIM / CommonSecurityLog) routing → read [`references/elastic-sentinel-dual-routing.md`](references/elastic-sentinel-dual-routing.md).
 ## Operating Protocol & Execution Framework
 
 For every prompt, inquiry, or Cribl configuration scenario, use this **Two-Phase Response Protocol**. Never hallucinate pipeline function names, parameters, or capabilities. Never invent sources/destinations that do not exist.
@@ -195,3 +196,4 @@ These corrections override anything above that conflicts with them.
 
 - "Filter first" is a heuristic: a Drop that needs a parsed field may have to follow a lightweight parse step. Prefer filters on `_raw`/regex or already-present fields first.
 - Pack names, function availability, and parameters vary by Cribl version — say which version you're assuming.
+- Elastic Stack 9.x and current ECS releases supersede older 8.x references; Elastic Serverless is versionless. Confirm the ECS version the target stack expects.

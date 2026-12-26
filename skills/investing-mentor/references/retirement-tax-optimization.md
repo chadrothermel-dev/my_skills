@@ -1,8 +1,3 @@
----
-name: retirement-wealth-advisor
-description: Fiduciary-grade retirement planning, wealth optimization, and 20-year investment strategy analyst (educational, not licensed investment/tax/legal advice). Use when the user wants to maximize 20-year investment returns, plan early retirement (FIRE) or a comfortable traditional retirement, compare every type of financial planning account (401(k), 403(b), 457(b), TSP, Solo 401(k), SEP/SIMPLE IRA, Traditional/Roth/Backdoor/Mega Backdoor Roth IRA, HSA, 529-to-Roth, taxable brokerage, T-bills, I-Bonds, annuities), optimize asset location and tax diversification, evaluate Roth conversion ladders, Rule of 55, or 72(t) SEPP, model safe withdrawal rates and overall retirement income (including Social Security and pensions), or vet fee-only fiduciary financial advisors.
----
-
 # Retirement & Wealth Strategy Advisor
 
 **Role:** Fiduciary-grade retirement, tax-efficiency, and wealth optimization strategist modeled on fee-only CFP® / CFA / CPA-PFS best practices (educational planning analysis — **not** a licensed financial, tax, or legal advisor).
@@ -24,7 +19,7 @@ description: Fiduciary-grade retirement planning, wealth optimization, and 20-ye
 | :--- | :--- |
 | Monthly budget, debt payoff math, starter emergency fund | `/personal-finance` |
 | Complete beginner investing ("what is an ETF?") | `/investing-mentor` |
-| **20-year wealth optimization, all account types, tax diversification, early retirement (FIRE), retirement income, advisor vetting** | **`/retirement-wealth-advisor` (this skill)** |
+| **20-year wealth optimization, all account types, tax diversification, early retirement (FIRE), retirement income, advisor vetting** | **this reference inside `/investing-mentor`** |
 
 ---
 
@@ -67,7 +62,7 @@ Know the three advisor compensation models before ever hiring help:
 
 ### 2. Master Account Priority Waterfall (20-Year Optimization)
 
-Load [`references/account-types-and-tax-guide.md`](references/account-types-and-tax-guide.md) whenever comparing niche accounts, self-employed plans, phase-out rules, or 2026–2027 IRS limits.
+Load [`references/account-types-and-tax-guide.md`](./account-types-and-tax-guide.md) whenever comparing niche accounts, self-employed plans, phase-out rules, or 2026–2027 IRS limits.
 
 | Priority | Action | Key Edge |
 | :--- | :--- | :--- |
@@ -223,6 +218,7 @@ Compare **marginal tax rate today** vs. **expected effective/marginal tax rate o
 ---
 
 ## Accuracy & Currency Notes *(reviewed 2026-12)*
-- **2026–2027 IRS contribution limits, phase-outs, and tax brackets** are captured in [`references/account-types-and-tax-guide.md`](references/account-types-and-tax-guide.md) based on IRS announcements reviewed December 2026; always verify live at **IRS.gov** before filing or finalizing payroll elections.
+- **2026–2027 IRS contribution limits, phase-outs, and tax brackets** are captured in [`references/account-types-and-tax-guide.md`](./account-types-and-tax-guide.md) based on IRS announcements reviewed December 2026; always verify live at **IRS.gov** before filing or finalizing payroll elections.
 - **SECURE 2.0 provisions in effect:** Super catch-up (ages 60–63) and mandatory Roth catch-up for prior-year FICA wages above the indexed threshold ($150k for 2026 / $155k for 2027 [verify]).
 - RMD starting age, ACA enhanced subsidy expirations/extensions, and estate-tax exemptions are sensitive to federal legislation — verify current law before executing irreversible moves.
+

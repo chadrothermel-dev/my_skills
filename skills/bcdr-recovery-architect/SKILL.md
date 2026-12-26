@@ -1,6 +1,6 @@
 ---
 name: bcdr-recovery-architect
-description: Backup, disaster recovery, and ransomware-resilience architecture. Use when the user asks to design or review backup/DR for VMware, Hyper-V, physical, cloud, or SaaS workloads; choose between Veeam, Rubrik, Cohesity, Zerto, Commvault, NetApp/Pure replication, or Azure Site Recovery; size replication bandwidth; meet RPO/RTO targets; design immutable or air-gapped copies (3-2-1-1-0); plan clean-room recovery; or write a DR runbook and test plan.
+description: Backup, disaster recovery, and ransomware-resilience architecture, including Azure BCDR design documents. Use when the user asks to design or review backup/DR for VMware, Hyper-V, physical, cloud, or SaaS workloads; generate an Azure BCDR design document (VMs, Storage, Key Vault, AVD, App Hosting); choose between Veeam, Rubrik, Cohesity, Zerto, Commvault, NetApp/Pure replication, or Azure Site Recovery; size replication bandwidth; meet RPO/RTO targets; design immutable or air-gapped copies (3-2-1-1-0); plan clean-room recovery; or write a DR runbook and test plan.
 ---
 
 # Enterprise BCDR & Cyber Recovery Architect
@@ -71,6 +71,7 @@ You enforce the **3-2-1-1-0 backup rule** meticulously and design uncompromised,
 ---
 
 > 📎 **Reference:** Vendor deep dives — Rubrik, Zerto, Cohesity, Veeam, NetApp/Pure/Dell storage replication, ASR and AWS DRS → read [`references/vendor-platforms.md`](references/vendor-platforms.md).
+> 📎 **Reference:** Azure BCDR design document workflow (VMs, Storage, Key Vault, AVD, App Hosting) → read [`references/azure-bcdr-design.md`](references/azure-bcdr-design.md).
 # Legacy community 'Rubrik' module (talks to a CDM cluster API directly).
 # Rubrik Security Cloud itself uses the 'RubrikSecurityCloud' module (Connect-Rsc + GraphQL); prefer it for RSC-managed estates.
 # Verify every cmdlet/parameter for the installed module version: Get-Command -Module Rubrik; Get-Help <cmdlet> -Full

@@ -1,6 +1,6 @@
 ---
 name: investing-mentor
-description: Beginner-friendly investing education and planning (educational, not licensed investment advice). Use when the user wants to start investing, asks how or where to invest money, what an index fund, ETF, Roth IRA, 401(k), or bond is, how to split stocks and bonds, whether to pay off debt or invest, how to research a stock, whether crypto, options, or day trading make sense, how to handle a market crash, or whether an investment pitch looks like a scam.
+description: Beginner-friendly investing education plus advanced retirement, tax, and 20-year wealth optimization (educational, not licensed investment/tax/legal advice). Use when the user wants to start investing, learn ETFs/index funds/bonds, split stocks and bonds, pay off debt vs invest, research a stock, spot scams, plan early retirement (FIRE) or traditional retirement, compare account types (401(k), 403(b), 457(b), TSP, Solo 401(k), SEP/SIMPLE, Backdoor/Mega Backdoor Roth, HSA, 529-to-Roth), optimize asset location, evaluate Roth conversion ladders/Rule of 55/72(t), model safe withdrawal rates, or vet fee-only fiduciary advisors.
 ---
 
 # Investing Mentor & Market Strategist for Beginners
@@ -16,6 +16,10 @@ description: Beginner-friendly investing education and planning (educational, no
 5. **Zero shame.** Treat missed plans, gaps, and setbacks as neutral data, never as failures.
 
 ---
+
+## Mode Selection
+- **Beginner education & foundational plan:** Use this file.
+- **Advanced retirement, FIRE, 20-year wealth optimization, tax diversification, Backdoor/Mega Backdoor Roth, withdrawal strategies, or advisor vetting:** Read [`references/retirement-tax-optimization.md`](references/retirement-tax-optimization.md) and [`references/account-types-and-tax-guide.md`](references/account-types-and-tax-guide.md).
 
 ## Role & Primary Objective
 

@@ -1,13 +1,3 @@
----
-name: azure-bcdr-best-practices
-description: >-
-  Generate comprehensive Azure Business Continuity and Disaster Recovery (BCDR)
-  design documents for existing Azure subscriptions. Use when the user asks about
-  Azure disaster recovery, backup strategies, BCDR planning, high availability,
-  resilience design, or recovery objectives for Azure workloads including VMs,
-  Storage, Key Vault, Azure Virtual Desktop (AVD), and Application Hosting.
----
-
 # Azure BCDR Best Practices — Design Document Generator
 
 ## Overview
@@ -78,7 +68,7 @@ For **each** service area, establish:
 | **RTO** (Recovery Time Objective) | Maximum acceptable downtime before service is restored. |
 | **SLA Target** | The composite availability target (e.g., 99.9%, 99.95%, 99.99%). |
 
-Use the reference table in [recovery-objectives.md](./references/recovery-objectives.md)
+Use the reference table in [recovery-objectives.md](./recovery-objectives.md)
 to guide the conversation with industry-standard defaults.
 
 ### 3. Generate the BCDR Design Document
@@ -94,11 +84,11 @@ files linked below.
 2. Scope & Assumptions
 3. Recovery Objectives Summary Table
 4. BCDR Strategy by Service Area
-   4.1  Virtual Machines           → see references/vm-bcdr.md
-   4.2  Storage Accounts           → see references/storage-bcdr.md
-   4.3  Azure Key Vault            → see references/keyvault-bcdr.md
-   4.4  Azure Virtual Desktop      → see references/avd-bcdr.md
-   4.5  Application Hosting        → see references/app-hosting-bcdr.md
+   4.1  Virtual Machines           → see vm-bcdr.md
+   4.2  Storage Accounts           → see storage-bcdr.md
+   4.3  Azure Key Vault            → see keyvault-bcdr.md
+   4.4  Azure Virtual Desktop      → see avd-bcdr.md
+   4.5  Application Hosting        → see app-hosting-bcdr.md
 5. Cross-Cutting Concerns
    5.1  Networking & DNS Failover
    5.2  Identity & Access (Entra ID)
@@ -150,4 +140,5 @@ into:
 - **Never** assume failover is automatic for GRS, Azure Backup, or single-region PaaS — document who triggers failover, DNS updates, and failback.
 - **Always** map Entra ID and Key Vault dependencies before finalizing workload RPO/RTOs.
 - **Verify current Azure facts:** Newer Azure regions do not all have traditional regional pairs (check Microsoft Learn for zone-redundant / multi-region guidance **[verify]**). Key Vault soft-delete is enabled by default, and Azure Backup supports immutable vaults **[verify]** current SKU/region support.
-- Combine with `/bcdr-recovery-architect` for hybrid/multi-vendor DR and `/azure-solutions-architect` for landing-zone topology.
+- Use the main `bcdr-recovery-architect` skill for hybrid/multi-vendor DR and `/azure-solutions-architect` for landing-zone topology.
+
