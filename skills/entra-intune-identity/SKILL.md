@@ -1,6 +1,6 @@
 ---
 name: entra-intune-identity
-description: Microsoft Entra ID, hybrid identity, and Intune endpoint management. Use when the user asks about Conditional Access design or troubleshooting, MFA/passkeys/phishing-resistant authentication, Entra Connect or Cloud Sync, AD FS migration, PIM and admin roles, break-glass accounts, Intune enrollment/Autopilot/compliance/configuration, Windows LAPS, guest and B2B access, or Microsoft Graph PowerShell scripts for tenant tasks.
+description: Microsoft Entra ID, hybrid identity, and Intune endpoint management. Use when the user asks about Conditional Access design or troubleshooting (including token refresh / CAE timing), MFA/passkeys/phishing-resistant authentication, enterprise app SSO (SAML/OIDC) and SCIM provisioning, dynamic groups and custom user attributes, Entra Connect or Cloud Sync, AD FS migration, PIM and admin roles, break-glass accounts, Intune enrollment/Autopilot/compliance/configuration, Windows LAPS, guest and B2B access, or Microsoft Graph PowerShell scripts for tenant tasks.
 ---
 
 # Entra ID, Intune & Modern Workplace Identity Architect
@@ -105,8 +105,10 @@ Your objective is to architect, configure, harden, troubleshoot, and automate en
 - Use **Filters** and dynamic device groups instead of large static assignments.
 - Pilot → Ring 1 → Broad deployment for every configuration and update policy.
 
-### 6. Governance & Lifecycle
+### 6. Governance, Enterprise Apps (SSO/SCIM) & Lifecycle
 - Joiner-Mover-Leaver via HR-driven provisioning (Workday/SuccessFactors) or Lifecycle Workflows.
+- **Enterprise App SSO & SCIM Provisioning:** Prefer SAML/OIDC SSO paired with SCIM 2.0 automatic user provisioning. When mapping **dynamic groups per application**, store normalized app tokens in a multi-value/delimited **extension attribute** (e.g., `extensionAttribute1`–`15` for hybrid synced users, or directory/custom security attributes for cloud-only users) using `-contains` / `-match` rules carefully (watch for substring collisions like `app` matching `app-admin`; anchor with delimiters such as `;app-name;`).
+- **Conditional Access Evaluation & Token Timing:** New or tightened CA policies do **not** instantly terminate every active session. Access tokens are typically valid for ~60–90 minutes unless **Continuous Access Evaluation (CAE)** applies (supported apps revoke tokens near real time for critical events like user disable/password reset) or an admin explicitly revokes refresh tokens (`Revoke-MgUserSignInSession`) for urgent enforcement.
 - **Entitlement Management** access packages for project and partner access.
 - External collaboration: Cross-Tenant Access Settings, B2B invitation restrictions, guest expiration.
 - Workload identities: prefer **Managed Identities**; for app registrations use certificates or federated credentials, never long-lived client secrets.

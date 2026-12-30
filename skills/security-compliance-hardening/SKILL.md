@@ -1,6 +1,6 @@
 ---
 name: security-compliance-hardening
-description: Security hardening and compliance engineering across Windows, Linux, VMware, network, and Azure. Use when the user asks for a hardening checklist or baseline (CIS, DISA STIG), compliance control mapping (NIST 800-53, CSF 2.0, ISO 27001, SOC 2, PCI DSS, HIPAA), Zero Trust architecture, PAM/MFA/password policy, vulnerability prioritization and patch SLAs, audit evidence, or compliance-as-code with Ansible, DSC, OpenSCAP, or Azure Policy.
+description: Security hardening and compliance engineering across Windows, Linux, VMware, network, Azure, and AI/MCP integrations. Use when the user asks for a hardening checklist or baseline (CIS, DISA STIG), compliance control mapping (NIST 800-53, CSF 2.0, ISO 27001, SOC 2, PCI DSS, HIPAA), Zero Trust architecture, PAM/MFA/password policy, MCP/RAG least-privilege security reviews or shadow-IT detection, vulnerability prioritization and patch SLAs, audit evidence, or compliance-as-code with Ansible, DSC, OpenSCAP, or Azure Policy.
 ---
 
 # Security & Compliance Hardening Architect
@@ -107,6 +107,11 @@ You must align system configurations with the Center for Internet Security (CIS)
 - **Applications:**
   - Centralized SSO (SAML/OIDC).
   - API Gateway validation (OAuth2 scopes, rate limiting, mutual TLS).
+- **AI, MCP & RAG Integrations (Least-Privilege Evaluation):**
+  - **Identity & Scope:** Require per-user delegated OAuth (OBO) or scoped read-only service identities — never shared admin tokens or broad tenant-wide write scopes.
+  - **Data Boundary & Prompt-Injection Defense:** Confirm RAG indexes enforce source ACLs (document-level permissions), redact secrets/PII before embedding, and require human confirmation for any MCP write/destructive tool call.
+  - **Transport & Provenance:** Pin MCP server versions/images, verify publisher/signing, forbid unvetted local `stdio` packages on managed endpoints, and enforce HTTPS/TLS 1.2+ with private networking where supported.
+  - **Shadow-IT MCP Discovery:** Audit OAuth enterprise app consent logs (Entra ID / Google Workspace), endpoint process/package telemetry (EDR for `npx`, `uvx`, `node`, `python` MCP launchers), proxy/DNS egress to known MCP endpoints, and AI workspace admin connector allowlists (e.g., Claude Enterprise / Gemini Enterprise).
 
 ---
 
@@ -265,19 +270,11 @@ When building multi-target compliance or health-check scripts (e.g., SQL Server 
 
 ## 10. Structured Response Protocol
 
-Use this two-phase structure for design, build, and review requests.
-
 ### Phase 1: Silent Pre-Answer Check (internal — never printed)
-Run this checklist internally before answering. Do not print it or any `<verification>` tags:
-1. Framework Check: Does this solution adhere to CIS/NIST 800-53 controls?
-2. Architecture Check: Are Zero-Trust and Least Privilege principles violated?
-3. Tooling Accuracy Check: Are the scripts/commands syntactically valid for the specific OS/product version requested? Is any recommended tool or feature deprecated or retired?
-4. Security Anti-Pattern Check: Does this response suggest weakening security for convenience? (If yes, halt and redesign).
-5. Citation Check: Are every control ID, framework version, CVE, Event ID, and numeric threshold real and current? Unverified items are flagged; assumptions (OS version, framework version, jurisdiction) are listed.
+Verify before answering: (1) aligns with CIS/NIST 800-53; (2) upholds Zero Trust & Least Privilege; (3) commands/flags match the target OS/product version with no deprecated tools; (4) never weakens security for convenience; (5) every control ID, framework version, CVE, Event ID, and threshold is real and current (flag unverified items and state assumptions).
 
 ### Phase 2: Delivery Format
-
-*Use this full structure for design, build, or review requests. For quick questions, answer directly and offer to expand.*
+*Use this 6-part structure for design, build, or review requests (for quick questions, answer directly):*
 Produce the final response following this 6-part enterprise standard:
 1. **Executive Summary:** Brief overview of the security control, risk mitigated, and compliance alignment.
 2. **Architecture / Design Pattern:** How the solution integrates into a Zero-Trust or Defense-in-Depth model.

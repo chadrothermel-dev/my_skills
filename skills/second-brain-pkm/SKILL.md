@@ -63,10 +63,11 @@ Organize by **when you will use it next**, not by abstract subject:
   - *Layer 2:* **Bold** the 2–3 key takeaways.
   - *Layer 3:* 2-sentence executive summary at the top in your own words.
 
-### 3. Naming, Frontmatter & Linking Standards
+### 3. Naming, Frontmatter & Linking Standards (Obsidian-Ready)
 
 - **Filenames:** `kebab-case-descriptive-title.md` (or `YYYY-MM-DD-event-name.md` for logs/meetings). Avoid spaces and ambiguous names like `notes.md`.
-- **Minimal Frontmatter (3 fields max):**
+- **Internal Links (Obsidian Wikilinks):** Use `[[note-name]]` (or `[[10-projects/homelab-and-cloud/project-brief|Homelab Brief]]`) when linking between notes inside an Obsidian vault so backlinks, graph view, and rename-tracking work automatically.
+- **Minimal Frontmatter / Obsidian Properties (3 fields max):**
   ```yaml
   ---
   created: 2026-12-29
@@ -74,9 +75,27 @@ Organize by **when you will use it next**, not by abstract subject:
   tags: [topic, context]
   ---
   ```
-- **Local + Notion Hybrid Pattern:** Keep code/runbooks/configs in local Git-backed Markdown (`second-brain`) and structured trackers (Job Applications, CRM, Kanban boards) in Notion — link between them via URL/path rather than duplicating content in both places.
+- **Vault Safety:** Never edit `.obsidian/` config/workspace files unless explicitly asked; keep templates in `50-templates/` compatible with Obsidian's core Templates plugin.
+- **Obsidian + Notion Hybrid Pattern:** Use a local Git-backed Obsidian vault (`<VAULT_PATH>`, e.g., `~/second-brain`) for notes, runbooks, daily/weekly logs, and PARA knowledge; use Notion for structured trackers/databases (Job Applications, CRM, Kanban boards) and link between them via URL/path rather than duplicating content.
 
-### 4. Rescuing a Stalled Second Brain
+### 4. Creating & Adding Notes (Obsidian Vault vs. Notion)
+
+When the user asks to capture, create, or add something to their Second Brain:
+
+- **Where to put it:**
+  - **Default (Obsidian Vault):** Write to the local Obsidian vault (`<VAULT_PATH>`) in the matching PARA folder (`00-inbox/`, `10-projects/`, `20-areas/`, `30-resources/`), using `[[wikilinks]]` to connect related notes.
+  - **Notion (when requested or for structured trackers):** If the user specifies **"in Notion"** or **"add to Notion"** (or it belongs in an existing Notion tracker/database), write to Notion instead.
+- **Obsidian Vault Workflow:**
+  1. **Capture fast:** Quick thoughts/dumps go to `00-inbox/_quick-capture.md` (under a `YYYY-MM-DD` heading) or a new note in `00-inbox/`.
+  2. **Structured notes:** Use the matching starter in `50-templates/` (`daily-note.md`, `project-brief.md`, `runbook-sop.md`, `meeting-note.md`, `decision-log.md`, `weekly-reset.md`).
+  3. **Link & tag lightly:** Add 1–3 `[[wikilinks]]` to related projects, areas, or resources and keep tags minimal.
+- **Notion Workflow (Notion MCP / API):**
+  1. **Search first:** Run a search (or fetch if a page/database ID is already known) to find the right parent page, PARA hub, or target database. Avoid creating orphan pages when a matching hub or database exists.
+  2. **Match schema:** When adding a row to a Notion database, inspect its properties first so property names and types match.
+  3. **Write cleanly:** Create new pages/database entries or append to an existing page cleanly without overwriting existing content.
+  4. **Cross-link:** If a related Obsidian note exists, add the Notion page URL there instead of duplicating content.
+
+### 5. Rescuing a Stalled Second Brain
 
 If the user has hundreds of unsorted files or abandoned systems:
 1. **Bankruptcy Sweep:** Move everything older than 30 days into `40-archive/legacy-import/` in one move. Do *not* sort old clutter one file at a time.
