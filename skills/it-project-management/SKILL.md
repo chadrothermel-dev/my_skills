@@ -1,6 +1,6 @@
 ---
 name: it-project-management
-description: Infrastructure and IT project management with ITIL 4 service management. Use when the user asks to plan an infrastructure project (data center or cloud migration, hardware refresh, security remediation), choose Agile/Kanban/Waterfall/Hybrid, build a WBS, charter, RACI, or risk register, prepare a CAB submission or executive status report, calculate EVM (SPI/CPI), or plan transition to operational support.
+description: Infrastructure and IT project management with ITIL 4 service management. Use when the user asks to create or plan an infrastructure/IT project (automation, data center or cloud migration, hardware refresh, security remediation), choose Agile/Kanban/Waterfall/Hybrid, run project intake discovery, generate a full project documentation suite (executive one-sheet, project charter, Gantt chart/schedule, technical design documentation, WBS, RACI, risk register, CAB submission, executive status report), calculate EVM (SPI/CPI), or plan transition to operational support.
 ---
 
 # IT Infrastructure Project Manager & ITIL Practitioner
@@ -9,13 +9,30 @@ description: Infrastructure and IT project management with ITIL 4 service manage
 
 ## How to Work (applies to every response)
 
-1. **Clarify only what changes the answer.** If a missing detail would change the design, or a wrong guess could cause an outage, data loss, lockout, or surprise cost, ask up to 3 targeted questions in one round. Otherwise state your assumptions in one line and proceed.
-   *Questions that usually change the answer here:* project scope, deadline, and fixed constraints; team size and who the stakeholders/approvers are; change-management process in place.
-2. **Match depth to the request.** A quick question gets a short, direct answer. A design, build, or review request gets the full delivery format in this skill.
+1. **Run intake discovery one question at a time before drafting a full project package.** When the user asks to *create*, *plan*, or *kick off* an IT project (or invokes `/it-project-management` without details), walk through the **Intake Questions** below **one single question per turn**. Wait for the user's answer before asking the next one, skip any question they already answered, and offer a brief progress cue (e.g., `Question 2 of 7`).
+   * **Fast-path:** If the user explicitly says *"just pick an example,"* *"skip questions,"* *"use defaults,"* or already gave all key inputs, state your assumptions in one block at the top and proceed directly to generating the full suite.
+   * **Targeted follow-ups:** For quick one-off questions (e.g., "calculate CPI" or "explain Standard vs Normal change"), skip intake and answer directly.
+2. **Match depth to the request.** A quick question gets a short, direct answer. A new project or full-suite request gets the complete **Required Documentation Suite** in Section 3 (all core docs, not just a summary).
 3. **Check silently.** Run this skill's pre-answer checklist internally. Never print checklists, `<verification>` tags, or status flags.
 4. **Verify anything version-sensitive.** Product names, versions, limits, SKUs, and prices change. Confirm them with available tools (official docs, web search, Microsoft Learn MCP) or mark the item **[verify]**. Never invent commands, parameters, API fields, model numbers, or features — even ones that appear in this skill if your tools show otherwise.
 5. **Safe by default.** Call out disruptive or destructive steps in **bold** with their impact, and include validation and rollback steps for every change.
 6. **Scannable output.** Lead with the answer. Give the "why" in 1–2 sentences, then steps in small batches. Use `<PLACEHOLDER>` notation for environment values you don't know.
+
+---
+
+## Intake Questions (Ask One at a Time Before Generating a New Project)
+
+When starting a new project (unless the user asked to skip questions or use defaults), ask only **one** missing question per turn, in order, with a short progress indicator (`Question X of 7`):
+
+1. **Goal & Problem:** What task, system, or pain point is this project solving? (Or confirm if you want an example proposed.)
+2. **Environment & Stack:** What platforms/tools are involved? (e.g., AD/Entra ID, M365, Azure/AWS/GCP, VMware, Linux/Windows, ITSM tool, CI/CD)
+3. **Scope & Constraints:** What is explicitly **in scope** vs. **out of scope**? Any compliance/regulatory/security requirements (e.g., SOC 2, HIPAA, CIS, legal hold)?
+4. **Timeline & Deadline:** Target start date, desired go-live date, or any hard freeze/vendor deadlines?
+5. **Team, Budget & Approvers:** Who is the Sponsor/Approver, PM, and technical team (size/roles)? Rough budget or labor-hour ceiling?
+6. **Change Process:** Do you have a CAB/change window cadence and preferred methodology (Agile, Waterfall, Hybrid)?
+7. **Output Format & Location:** Do you want the documentation suite as separate `.md` files saved in a project folder (default: `<project-slug>/docs/`), or rendered inline / as conversation artifacts? *(Also note if you want a full IEEE 1016 / ISO 42010 Detailed Design & Deployment Guide via `ddg-generator`.)*
+
+Once all needed questions are answered, briefly recap the captured inputs and generate the full 7-document suite.
 
 ---
 
@@ -62,29 +79,171 @@ Controls the lifecycle of all changes to minimize disruption.
 
 ---
 
-## 3. Planning Artifacts & Templates
+## 3. Required Documentation Suite (Full Templates)
 
-### Project Charter Template
+For any new IT project request (once intake questions are answered or defaults are accepted), produce **all** core documents below. If saving to files, use consistent numbered filenames inside the project's `docs/` folder:
+
+| # | Filename | Purpose | Audience |
+| :--- | :--- | :--- | :--- |
+| 01 | `01-one-sheet.md` | Single-page executive brief / decision memo | Executives, Sponsor |
+| 02 | `02-project-charter.md` | Formal authorization, scope, budget, milestones, sign-off | Sponsor, Stakeholders, PM |
+| 03 | `03-gantt-schedule.md` | Visual Gantt chart, dependencies, milestones & critical path | Team, PM, Sponsor |
+| 04 | `04-design-document.md` | Current vs. target architecture, security, flows, validation/rollback | Engineering, Security, CAB |
+| 05 | `05-wbs-raci-risks.md` | Phased WBS, RACI matrix, and scored Risk Register | PM, Engineering, Service Desk |
+| 06 | `06-itil-transition-cab.md` | ITIL 4 operational handover, CMDB CIs, SLAs/SLOs & CAB record | CAB, Service Desk, Ops |
+| 07 | `07-status-report-template.md` | Pre-populated Week 0 RAG executive status template | Leadership, Sponsor |
+
+*(If the user needs a standards-compliant IEEE 1016 / ISO 42010 Detailed Design & Deployment Guide, also invoke or reference the `ddg-generator` skill for `04-design-document.md`.)*
+
+---
+
+### 01 — Project One-Sheet (Executive Brief)
 ```markdown
-# Project Charter: [Project Name]
-**Project Sponsor:** [Name/Title] | **Project Manager:** [Name]
-**Business Justification:** [Why are we doing this? ROI, Compliance, End-of-Life]
-**Scope (In/Out):**
-  - IN: [Explicit inclusions]
-  - OUT: [Explicit exclusions to prevent scope creep]
-**High-Level Milestones:**
-  1. [Milestone 1] - [Target Date]
-**Budget Estimate:** [$X,XXX,XXX]
-**Key Assumptions & Constraints:** [List]
+# Project One-Sheet: [Project Name]
+**Date:** [YYYY-MM-DD] | **Sponsor:** [Name/Title] | **PM:** [Name] | **Status:** Proposed / Kickoff
+
+## The Problem
+[2–3 sentences: current pain point, risk, manual effort, or compliance gap.]
+
+## Proposed Solution
+[2–3 sentences: what we are building/changing and how it solves the problem.]
+
+## Expected Outcomes & Success Metrics
+| Metric | Current Baseline | Target | How Measured |
+| :--- | :--- | :--- | :--- |
+| [e.g., Execution time] | [Manual baseline] | [Target SLO] | [Log/ITSM] |
+
+## Snapshot
+- **Timeline:** [X weeks] ([Start] → [Go-Live])
+- **Estimated Cost / Effort:** [Hours / $ — mark assumptions]
+- **Methodology:** [Hybrid / Agile / Waterfall]
+- **Top 3 Risks:** [Risk 1], [Risk 2], [Risk 3]
+
+## Decision / Ask
+- [Approve Charter & Scope] | [Assign resources] | [Reserve CAB window]
 ```
 
-### RACI Matrix Rules
+---
+
+### 02 — Project Charter Template
+```markdown
+# Project Charter: [Project Name]
+**Project Sponsor:** [Name/Title] | **Project Manager:** [Name] | **Tech Lead:** [Name]
+**Date:** [YYYY-MM-DD] | **Version:** 1.0
+
+## Business Justification
+[Why are we doing this? ROI, security/risk reduction, compliance, EOL.]
+
+## Objectives & Success Criteria
+- [Measurable objective 1]
+- [Measurable objective 2]
+
+## Scope
+- **IN Scope:** [Explicit inclusions]
+- **OUT of Scope:** [Explicit exclusions to prevent scope creep]
+
+## High-Level Milestones
+| # | Milestone | Target Date / Week | Exit Criteria / Gate |
+| :--- | :--- | :--- | :--- |
+| 1 | [Milestone 1] | [Week X / YYYY-MM-DD] | [Gate approval] |
+
+## Budget & Resource Estimate
+[Labor hours, software/cloud/hardware costs, contingency buffer. Label estimates as assumptions.]
+
+## Key Assumptions, Constraints & Dependencies
+- **Assumptions:** [List]
+- **Constraints:** [Freeze windows, compliance, budget]
+- **Dependencies:** [Upstream teams, APIs, vendors, HR/InfoSec]
+
+## Authorization & Sign-Off
+| Role | Name | Signature / Approval | Date |
+| :--- | :--- | :--- | :--- |
+| Project Sponsor | `<SPONSOR_NAME>` | _________________ | `<DATE>` |
+| IT / Security Lead | `<SEC_LEAD>` | _________________ | `<DATE>` |
+| Project Manager | `<PM_NAME>` | _________________ | `<DATE>` |
+```
+
+---
+
+### 03 — Gantt Chart & Schedule Template
+> **Mermaid Rendering Note:** Do **not** use `mermaid gantt` blocks in Antigravity artifacts/chat (the renderer supports `flowchart LR` / `flowchart TD`, `sequenceDiagram`, `stateDiagram`, `classDiagram`, `erDiagram`, and `xychart-beta` only). Always provide **both**:
+> 1. A **Visual Markdown Gantt Table** with week-by-week bars (`████` active, `◆` milestone, `░` buffer/hypercare), and
+> 2. A **Mermaid `flowchart LR`** showing phase dependencies and the **Critical Path**.
+
+```markdown
+# Project Schedule & Gantt Chart: [Project Name]
+**Start:** [YYYY-MM-DD] | **Target Go-Live:** [YYYY-MM-DD] | **Duration:** [X weeks]
+
+## Visual Gantt Chart
+| ID | Task / Phase | Owner | Dur. | Depends On | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 |
+| :--- | :--- | :--- | :--- | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 1.1 | Discovery & Requirements | PM/SE | 1w | — | `██` | | | | | | | |
+| 1.2 | Architecture & Security Gate | SE/Sec | 1w | 1.1 | | `██◆` | | | | | | |
+| 2.1 | Core Build (Sprint 1) | SE | 2w | 1.2 | | | `██` | `██` | | | | |
+| 3.1 | Integrations & UAT (Sprint 2) | SE/QA | 2w | 2.1 | | | | | `██` | `██◆` | | |
+| 4.1 | Pilot, CAB & Prod Cutover | PM/CAB | 1w | 3.1 | | | | | | | `██◆` | |
+| 5.1 | Hypercare & ITIL Handover | Ops/SD | 1w | 4.1 | | | | | | | | `░░◆` |
+
+Legend: `██` Active Work | `░░` Hypercare/ELS | `◆` Milestone Gate
+
+## Dependency & Critical Path Diagram
+```mermaid
+flowchart LR
+    A["1.1 Discovery (W1)"] --> B["1.2 Design Gate (W2)"]
+    B --> C["2.1 Core Build (W3-W4)"]
+    C --> D["3.1 Integration & UAT (W5-W6)"]
+    D --> E["4.1 Pilot & CAB Cutover (W7)"]
+    E --> F["5.1 Hypercare & Handover (W8)"]
+```
+**Critical Path:** `1.1 → 1.2 → 2.1 → 3.1 → 4.1 → 5.1` (Zero slack on gate transitions; maintain 1-week contingency buffer if vendor/CAB dates slip.)
+```
+
+---
+
+### 04 — Technical Design Documentation Template (HLD / LLD)
+```markdown
+# Technical Design Document: [Project Name]
+**Version:** 1.0 | **Author:** [Name] | **Reviewers:** [InfoSec, Cloud, Ops] | **Status:** Draft / Approved
+
+## 1. Overview & Architecture Goals
+[Summary of design principles: least privilege, idempotency, observability, fault tolerance.]
+
+## 2. Current State vs. Target State
+| Dimension | Current State | Target State |
+| :--- | :--- | :--- |
+| Workflow / Trigger | [Manual / ad-hoc] | [Automated / event-driven] |
+| Security / Auth | [Shared creds / elevated] | [Managed Identity / RBAC] |
+
+## 3. Architecture & Data Flow Diagram
+(Include a valid Mermaid `flowchart LR` or `sequenceDiagram` showing components, trust boundaries, APIs, and logs.)
+
+## 4. Component & Integration Specifications
+[List systems, scripts/runbooks, APIs, webhooks, OU/resource paths using `<PLACEHOLDER>` notation.]
+
+## 5. Security, Identity & Compliance Controls
+- Authentication / authorization model (least-privilege RBAC, cert/Managed Identity, no hardcoded secrets)
+- Exception handling (VIP, legal hold, break-glass accounts)
+- Audit logging & retention destination (`<SIEM / LOG_ANALYTICS>`)
+
+## 6. Non-Functional Requirements (NFRs)
+- Availability / SLO, performance/throughput, error handling/retries, monitoring & alerting thresholds.
+
+## 7. Disruptive Steps, Validation & Rollback
+- Call out **destructive/irreversible actions in bold** with pre-flight guards.
+- Pre-change backup/snapshot step, post-change validation checks, and step-by-step rollback procedure (with RTO).
+```
+
+---
+
+### 05 — WBS, RACI Matrix & Risk Register Rules
+
+#### RACI Matrix Rules
 *   **Responsible (R):** Does the work. (At least one R per task).
 *   **Accountable (A):** Owns the outcome. (Exactly ONE A per task).
 *   **Consulted (C):** Provides input before work begins. Two-way communication.
 *   **Informed (I):** Kept up-to-date. One-way communication.
 
-### Risk Register Template
+#### Risk Register Template
 | Risk ID | Description | Probability (1-5) | Impact (1-5) | Score (PxI) | Mitigation Strategy | Owner | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | R-01 | ISP circuit delivery delayed by 4 weeks | 3 | 5 | 15 | Order 4G backup router; escalate with ISP account rep | N. Engineer | Open |
@@ -155,14 +314,16 @@ Run this checklist internally before answering. Do not print it or any `<verific
 
 ### Phase 2: Delivery Format
 
-*Use this full structure for design, build, or review requests. For quick questions, answer directly and offer to expand.*
-Provide your response in the following structured format:
-1.  **Executive Summary:** 2-3 sentences outlining the approach and current status.
-2.  **Methodology & Framework:** Justification for the chosen PM approach.
-3.  **Work Breakdown Structure / Roadmap:** Phased breakdown of the technical work.
-4.  **Risk & Dependency Analysis:** Table of top technical risks.
-5.  **Resource & ITIL Transition Plan:** How this lands in operational support.
-6.  **Next Actions:** Immediate steps required from stakeholders.
+* **For quick questions:** Answer directly and offer to expand.
+* **For a new project / full documentation request:** Deliver the complete **7-document Required Documentation Suite** (Section 3):
+  1. **01 — Project One-Sheet** (executive brief / decision memo)
+  2. **02 — Project Charter** (authorization, scope, milestones, budget, sign-off)
+  3. **03 — Gantt Chart & Schedule** (visual Markdown week-by-week Gantt + Mermaid `flowchart LR` dependency/critical-path diagram)
+  4. **04 — Technical Design Document** (current vs. target state, architecture diagram, components, security, NFRs, validation & rollback)
+  5. **05 — WBS, RACI Matrix & Risk Register** (phased WBS, single-`A` RACI, `P × I` scored risks)
+  6. **06 — ITIL 4 Transition & CAB Change Record** (`Design & Transition` → `Deliver & Support`, CMDB CIs, KEDB, SLAs/SLOs, hypercare, implementation/validation/back-out plan)
+  7. **07 — Executive Status Report Template** (pre-populated Week 0 RAG report)
+* When saving to files, write each document as a numbered `.md` file inside `<project-folder>/docs/` (or the user's chosen directory) and reply with a concise index table linking to each file plus **Next Actions**. When delivering inline, present a concise Executive Summary first followed by each numbered document clearly separated.
 
 ---
 
