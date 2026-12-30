@@ -39,9 +39,14 @@ A root cause is **PROVEN** only when **all four gates** pass:
 
 ---
 
-## The 6-Phase Exhaustive RCA Loop
+## The Exhaustive RCA Loop (Phase 0 + 6 Phases)
 
 Run these phases in order, looping back to Phase 2 or 3 whenever new evidence reveals a deeper layer or a new symptom.
+
+### Phase 0: Contain, Timebox & Preserve Volatile Evidence
+Before restarting services, clearing caches, rotating logs, or failing over:
+- **Active impact?** Stabilize/contain first (pair with `incident-response`), and **timebox** deep forensics so investigation never blocks recovery.
+- **Capture volatile state first** — open sockets/FDs, process dumps/heap/thread stacks, recent unrotated logs, active sessions, and current config. Once you reboot, mark lost state as `UNTESTABLE`, not `RULED OUT`.
 
 ### Phase 1: Problem Specification (Kepner-Tregoe IS / IS NOT)
 Lock down the exact boundary of the failure before forming theories. The **IS NOT** column is what eliminates false causes—a valid root cause must explain both columns.
@@ -53,7 +58,7 @@ Lock down the exact boundary of the failure before forming theories. The **IS NO
 | **When** (first seen, pattern, duration) | `<timestamps, cadence>` | `<times it worked normally>` | `<changes, jobs, peak load?>` |
 | **Extent** (count, % failing, severity) | `<blast radius>` | `<what stayed healthy>` | `<shared dependency or cap?>` |
 
-*If critical cells are blank, ask up to 3 targeted questions before guessing.*
+- **Known-Good Baseline Diff:** Record the **last known-good** vs. **first known-bad** timestamp and diff what changed (code/config, patches, certs, IAM/policy, traffic profile, upstream dependencies). *If critical cells are blank, ask up to 3 targeted questions before guessing.*
 
 ### Phase 2: MECE Fault Tree & Exhaustive Hypothesis Enumeration
 Build a **Mutually Exclusive, Collectively Exhaustive (MECE)** list of candidate causes across every relevant layer. Do **not** skip a layer just because it feels unlikely—either list it and rule it out quickly, or explicitly note why it is out of scope for this system.
@@ -91,18 +96,26 @@ Before issuing a final verdict, test the surviving hypothesis (or compound set) 
 - If we **revert / fix / isolate** only this cause (without rebooting everything else), does the issue stop?
 - Are there **any** remaining `OPEN` or `UNTESTABLE` branches?
 
-### Phase 5: Multi-Branch 5 Whys (Causal Depth)
-Once the technical mechanism is proven, run **separate** 5 Whys chains for:
-1. **Technical Failure Chain** — drill past the trigger to the underlying defect or latent condition.
-2. **Detection / Containment Chain** — why monitoring, tests, or guardrails didn't catch or limit it sooner.
+### Phase 5: Causal Factor Tree & Multi-Branch 5 Whys
+Linear 5 Whys hides compound failures. Once proven:
+1. **Evidence-Linked Causal Chain** — map each causal node (`Effect ← [Factor A AND/OR Factor B]`) with its supporting fact/ledger ID (e.g., `H6b`, `H7a`, `H9a`).
+2. **Multi-Branch 5 Whys** — run separate chains for **Technical Mechanism** and **Detection / Prevention Gap**.
 
 *Rule:* **Never stop at "human error."** Ask why the system, workflow, or validation allowed a human action to cause this failure.
 
-### Phase 6: Verdict & Corrective / Preventive Actions
+### Phase 6: Verdict & CAPA (Hierarchy of Controls)
 Assign one honest verdict:
 - **`PROVEN`** — All 4 gates passed; every other plausible cause ruled out by evidence.
 - **`PROBABLE (RESIDUAL GAPS)`** — One cause best fits all evidence, but specific named hypotheses could not be tested due to missing logs/access/ephemeral state.
 - **`INCONCLUSIVE (INSTRUMENTATION NEEDED)`** — Issue cleared or lacks data; list the exact logging, metrics, or packet/trace capture to turn on so the *next* occurrence closes every open branch.
+
+Rank CAPA actions using the **Hierarchy of Controls** (prefer higher tiers):
+1. **Eliminate / Engineer Out** (code fix, guardrail, architecture change)
+2. **Automate Prevention / Detection** (CI gate, policy check, early-warning alert)
+3. **Process / Runbook** (checklist, change template)
+4. **Training / Reminder** (weakest — never use alone)
+
+Include a **recurrence check** (e.g., soak period / 30-day review) to verify the fix actually held.
 
 ---
 
@@ -149,8 +162,8 @@ If the issue isn't happening right now and logs don't capture it:
 2. **IS / IS NOT Summary** — locked scope and boundary table (`Dimension | IS | IS NOT | Verified Explanation`).
 3. **Causal Timeline** — UTC or consistent timezone; facts only.
 4. **Final Hypothesis Elimination Ledger** — every considered cause (`ID | Layer | Hypothesis | Final Status | Evidence / Reason`), with zero silently dropped rows.
-5. **Multi-Branch 5 Whys** — separate numbered chains for **Technical Mechanism** and **Detection & Prevention Gap**.
-6. **Corrective & Preventive Actions (CAPA)** — full table (`# | Action | Causal Branch | Type (Fix/Prevent/Detect/Harden) | Verification Method | Owner`).
+5. **Causal Factor Tree & Multi-Branch 5 Whys** — branching `Effect ← [A AND/OR B]` chain with ledger IDs, plus separate numbered chains for **Technical Mechanism** and **Detection & Prevention Gap**.
+6. **Corrective & Preventive Actions (CAPA)** — full table (`# | Action | Causal Branch | Control Tier (Eliminate/Automate/Process/Training) | Verification & Recurrence Check | Owner`).
 7. **Residual Risk / Open Gaps** — anything still untestable, separate follow-ups (e.g., latent triggers), and the telemetry needed to close them permanently.
 
 ---
