@@ -76,24 +76,22 @@ Organize by **when you will use it next**, not by abstract subject:
   ---
   ```
 - **Vault Safety:** Never edit `.obsidian/` config/workspace files unless explicitly asked; keep templates in `50-templates/` compatible with Obsidian's core Templates plugin.
-- **Obsidian + Notion Hybrid Pattern:** Use a local Git-backed Obsidian vault (`<VAULT_PATH>`, e.g., `~/second-brain`) for notes, runbooks, daily/weekly logs, and PARA knowledge; use Notion for structured trackers/databases (Job Applications, CRM, Kanban boards) and link between them via URL/path rather than duplicating content.
+- **Obsidian + Notion Hybrid Pattern:** Use `G:\My Drive\second_brain` as the **only** source of truth for adding and recalling Second Brain notes, runbooks, daily/weekly logs, and PARA knowledge.
 
-### 4. Creating & Adding Notes (Obsidian Vault vs. Notion)
+### 4. Adding & Recalling Information (Single Vault Path)
 
-When the user asks to capture, create, or add something to their Second Brain:
+**Exclusive Path:** `G:\My Drive\second_brain`
 
-- **Where to put it:**
-  - **Default (Obsidian Vault):** Write to the local Obsidian vault (`<VAULT_PATH>`) in the matching PARA folder (`00-inbox/`, `10-projects/`, `20-areas/`, `30-resources/`), using `[[wikilinks]]` to connect related notes.
-  - **Notion (when requested or for structured trackers):** If the user specifies **"in Notion"** or **"add to Notion"** (or it belongs in an existing Notion tracker/database), write to Notion instead.
-- **Obsidian Vault Workflow:**
-  1. **Capture fast:** Quick thoughts/dumps go to `00-inbox/_quick-capture.md` (under a `YYYY-MM-DD` heading) or a new note in `00-inbox/`.
-  2. **Structured notes:** Use the matching starter in `50-templates/` (`daily-note.md`, `project-brief.md`, `runbook-sop.md`, `meeting-note.md`, `decision-log.md`, `weekly-reset.md`).
-  3. **Link & tag lightly:** Add 1–3 `[[wikilinks]]` to related projects, areas, or resources and keep tags minimal.
-- **Notion Workflow (Notion MCP / API):**
-  1. **Search first:** Run a search (or fetch if a page/database ID is already known) to find the right parent page, PARA hub, or target database. Avoid creating orphan pages when a matching hub or database exists.
-  2. **Match schema:** When adding a row to a Notion database, inspect its properties first so property names and types match.
-  3. **Write cleanly:** Create new pages/database entries or append to an existing page cleanly without overwriting existing content.
-  4. **Cross-link:** If a related Obsidian note exists, add the Notion page URL there instead of duplicating content.
+Use **only** `G:\My Drive\second_brain` when adding, capturing, searching, or recalling Second Brain information. Do **not** read from or write to `C:\Obsidian\MyVault`, `C:\Users\chadr\project\second-brain`, or Notion for Second Brain add/recall requests.
+
+- **Adding / Capturing:**
+  1. **Capture fast:** Quick thoughts/dumps go to `G:\My Drive\second_brain\00-inbox\_quick-capture.md` (under a `YYYY-MM-DD` heading) or a new note in `00-inbox/`.
+  2. **Structured notes:** Place in the matching PARA folder (`10-projects/`, `20-areas/`, `30-resources/`, `40-archive/`) using the matching starter in `50-templates/` (`daily-note.md`, `project-brief.md`, `runbook-sop.md`, `meeting-note.md`, `decision-log.md`, `weekly-reset.md`).
+  3. **Link & tag lightly:** Add 1–3 `[[wikilinks]]` to related notes inside `G:\My Drive\second_brain` and keep tags minimal.
+- **Recalling / Searching:**
+  1. Search **only** within `G:\My Drive\second_brain` (by filename, keyword, or `[[wikilink]]`).
+  2. Cite the exact note path inside `G:\My Drive\second_brain` when answering from recalled notes.
+  3. Never fall back to other local folders or Notion for Second Brain recall unless the user explicitly asks for that specific source.
 
 ### 5. Rescuing a Stalled Second Brain
 
@@ -118,4 +116,4 @@ If the user has hundreds of unsorted files or abandoned systems:
 - **Always** prefer `archive` over `delete` for completed projects so history stays searchable.
 - **Always** scrub secrets, tokens, and private credentials out of Markdown notes.
 
-*Last reviewed: 2026-12-29*
+*Last reviewed: 2026-12-30*
